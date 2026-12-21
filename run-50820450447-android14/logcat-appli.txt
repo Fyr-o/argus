@@ -1,0 +1,185 @@
+12-21 14:23:07.875 I/ActivityTaskManager(  531): START u0 {flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-21 14:23:07.958 E/ActivityTaskManager(  531): setVisibility=true while transition is not collecting or finishing ActivityRecord{fe031d u0 io.github.fyro.argus/.MainActivity t7} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.EnsureActivitiesVisibleHelper.makeVisibleAndRestartIfNeeded:259 com.android.server.wm.EnsureActivitiesVisibleHelper.setActivityVisibilityState:196 com.android.server.wm.EnsureActivitiesVisibleHelper.process:144 com.android.server.wm.TaskFragment.updateActivityVisibilities:1157 com.android.server.wm.Task.lambda$ensureActivitiesVisible$20:4878 com.android.server.wm.Task.$r8$lambda$glAS06h6u0gde7lZWW7SuxTbP1w:0 com.android.server.wm.Task$$ExternalSyntheticLambda16.accept:0 
+12-21 14:23:08.137 I/thub.fyro.argus( 2376): Late-enabling -Xcheck:jni
+12-21 14:23:08.217 I/thub.fyro.argus( 2376): Using CollectorTypeCC GC.
+12-21 14:23:08.219 W/thub.fyro.argus( 2376): Unexpected CPU variant for x86: x86_64.
+12-21 14:23:08.219 W/thub.fyro.argus( 2376): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-21 14:23:08.950 D/CoreBackPreview(  531): Window{ed10aba u0 Splash Screen io.github.fyro.argus}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aebdb9c, mPriority=0, mIsAnimationCallback=false}
+12-21 14:23:09.544 I/ActivityManager(  531): Start proc 2376:io.github.fyro.argus/u0a192 for next-top-activity {io.github.fyro.argus/io.github.fyro.argus.MainActivity}
+12-21 14:23:09.743 W/ziparchive( 2376): Unable to open '/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.dm': No such file or directory
+12-21 14:23:09.743 W/ziparchive( 2376): Unable to open '/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.dm': No such file or directory
+12-21 14:23:10.214 I/SafetyLabelChangedBroadcastReceiver(  849): received broadcast packageName: io.github.fyro.argus, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-21 14:23:10.487 D/CarrierSvcBindHelper( 1063): onPackageAdded: io.github.fyro.argus
+12-21 14:23:10.575 D/ImsResolver( 1063): maybeAddedImsService, packageName: io.github.fyro.argus
+12-21 14:23:10.870 V/WindowManager(  531):     info={id=7 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{39d7ee9 Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}}} m=CHANGE f=NONE p=WCT{RemoteToken{7f0376e DefaultTaskDisplayArea@113289380}} leash=Surface(name=Task=7)/@0xebdcb21 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{7f0376e DefaultTaskDisplayArea@113289380}} m=CHANGE f=NONE p=WCT{RemoteToken{f3f4e0f Display{#0 state=ON size=2400x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xbad3c1c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{f3f4e0f Display{#0 state=ON size=2400x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x24bdc7b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1}]}
+12-21 14:23:10.970 I/SdkSandboxManager(  531): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='io.github.fyro.argus, mAppProcessToken='null'}
+12-21 14:23:11.104 D/nativeloader( 2376): Configuring clns-6 for other apk /data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/lib/x86_64:/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.fyro.argus
+12-21 14:23:11.371 V/GraphicsEnvironment( 2376): ANGLE GameManagerService for io.github.fyro.argus: false
+12-21 14:23:11.371 V/GraphicsEnvironment( 2376): io.github.fyro.argus is not listed in per-application setting
+12-21 14:23:12.146 W/thub.fyro.argus( 2376): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-21 14:23:12.218 E/JobScheduler.JobStatus(  531): App io.github.fyro.argus became active but still in NEVER bucket
+12-21 14:23:12.406 D/CoreBackPreview(  531): Window{a06d1e9 u0 io.github.fyro.argus/io.github.fyro.argus.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b54891, mPriority=0, mIsAnimationCallback=false}
+12-21 14:23:13.828 W/InputManager-JNI(  531): Input channel object 'ed10aba Splash Screen io.github.fyro.argus (client)' was disposed without first being removed with the input manager!
+12-21 14:23:14.703 I/ImeTracker(  531): io.github.fyro.argus:72968bbb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-21 14:23:14.703 I/ImeTracker(  531): io.github.fyro.argus:72968bbb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-21 14:23:14.829 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.fyro.argus fieldId=0 fieldName=null extras=null}, false)
+12-21 14:23:15.294 W/ziparchive(  531): Unable to open '/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.dm': No such file or directory
+12-21 14:23:15.807 I/ActivityTaskManager(  531): Displayed io.github.fyro.argus/.MainActivity for user 0: +5s999ms
+12-21 14:23:17.357 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{b52848b com.google.android.youtube/10138} BLOCKED
+12-21 14:23:17.358 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{506f968 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-21 14:23:17.358 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{2661181 com.google.android.as/10126} BLOCKED
+12-21 14:23:17.358 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{990f226 com.google.android.contacts/10154} BLOCKED
+12-21 14:23:17.359 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{be2de67 com.google.android.partnersetup/10124} BLOCKED
+12-21 14:23:17.359 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{a064414 com.google.android.apps.youtube.music/10156} BLOCKED
+12-21 14:23:17.359 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{8e144bd com.google.android.inputmethod.latin/10150} BLOCKED
+12-21 14:23:17.563 D/ProfileInstaller( 2376): Installing profile for io.github.fyro.argus
+12-21 14:23:17.832 E/JobScheduler.JobStatus(  531): App io.github.fyro.argus became active but still in NEVER bucket
+12-21 14:23:22.271 D/CarrierSvcBindHelper( 1063): onPackageModified: io.github.fyro.argus
+12-21 14:23:22.571 D/ImsResolver( 1063): maybeAddedImsService, packageName: io.github.fyro.argus
+12-21 14:23:25.442 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.fyro.argus fieldId=0 fieldName=null extras=null}, true)
+12-21 14:23:25.947 I/Launcher.IconCache( 1113): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity}
+12-21 14:23:26.914 D/JobScheduler(  531): executeRunCommand(): io.github.fyro.argus/null/0 4201 s=false f=true
+12-21 14:23:29.205 I/DashcamAutoLaunch( 2376): Nouveau branchement : ouverture d'Argus
+12-21 14:23:29.915 W/ActivityTaskManager(  531): Background activity start for io.github.fyro.argus allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-21 14:23:30.036 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{9e6b8e6 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-21 14:23:30.036 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{b76fe27 com.google.android.as/10126} BLOCKED
+12-21 14:23:30.060 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{2a27558 com.google.android.gm/10145} BLOCKED
+12-21 14:23:30.060 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{8fcf6b1 com.google.android.devicelockcontroller/10184} BLOCKED
+12-21 14:23:30.061 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{4c52796 com.google.android.contacts/10154} BLOCKED
+12-21 14:23:30.061 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{e05bf17 com.google.android.apps.youtube.music/10156} BLOCKED
+12-21 14:23:30.070 V/WindowManager(  531):     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7a42722 Task{4bad88 #8 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=8)/@0xfe8f0ac sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{39d7ee9 Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}}} m=TO_BACK f=NONE leash=Surface(name=Task=7)/@0xebdcb21 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0}]}
+12-21 14:23:30.129 V/WindowManagerShell(  847): Transition requested: android.os.BinderProxy@35db6f1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity } baseActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} topActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} numActivities=1 lastActiveTime=63837 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c0a82d6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{bdb1957 io.github.fyro.argus.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 14:23:30.130 I/ActivityTaskManager(  531): START u0 {act=io.github.fyro.argus.AUTO_START flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_SAW_PERMISSION) result code=2
+12-21 14:23:30.647 D/ActivityTaskManager(  531): Skipping, user setup not complete: Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}
+12-21 14:23:30.651 D/WindowManagerShell(  847): onActivityRestartAttempt: ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity}
+12-21 14:23:30.652 E/JobScheduler.JobStatus(  531): App io.github.fyro.argus became active but still in NEVER bucket
+12-21 14:23:31.970 I/ActivityManager(  531): Background started FGS: Allowed [callingPackage: io.github.fyro.argus; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=io.github.fyro.argus/.RecordingService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-21 14:23:32.713 I/ImeTracker(  531): io.github.fyro.argus:20fb3363: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-21 14:23:32.713 I/ImeTracker(  531): io.github.fyro.argus:20fb3363: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-21 14:23:32.889 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.fyro.argus fieldId=0 fieldName=null extras=null}, false)
+12-21 14:23:32.902 W/ziparchive(  531): Unable to open '/data/app/~~LiW0aGGWKk5iVx8hXHNt_g==/io.github.fyro.argus-C65xWs9-fX6YHTVKQHJCOQ==/base.dm': No such file or directory
+12-21 14:23:32.907 V/WindowManager(  531): Sent Transition #10 createdAt=12-21 14:23:30.114 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity } baseActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} topActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.fyro.argus/io.github.fyro.argus.MainActivity} numActivities=1 lastActiveTime=63837 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{39d7ee9 Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{a29ff48 io.github.fyro.argus.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-21 14:23:32.908 V/WindowManager(  531):     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{39d7ee9 Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=7)/@0xebdcb21 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 endFixedRotation=1},{WCT{RemoteToken{7a42722 Task{4bad88 #8 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=8)/@0xfe8f0ac sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-21 14:23:33.897 D/CameraX ( 2376): QuirkSettings from app metadata: null
+12-21 14:23:33.898 D/CameraX ( 2376): QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-21 14:23:34.428 W/thub.fyro.argus( 2376): Verification of void androidx.camera.camera2.internal.Camera2CameraControlImpl.<init>(androidx.camera.camera2.internal.compat.CameraCharacteristicsCompat, java.util.concurrent.ScheduledExecutorService, java.util.concurrent.Executor, androidx.camera.core.impl.CameraControlInternal$ControlUpdateCallback, androidx.camera.core.impl.Quirks) took 135.654ms (1407.99 bytecodes/s) (6960B approximate peak alloc)
+12-21 14:23:34.561 W/thub.fyro.argus( 2376): Verification of void androidx.camera.camera2.internal.ZoomControl.updateLiveData(androidx.camera.core.ZoomState) took 127.720ms (172.25 bytecodes/s) (1832B approximate peak alloc)
+12-21 14:23:34.670 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:34.670 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:34.763 W/CameraX ( 2376): Retry init. Start time 81511 current time 82298
+12-21 14:23:34.763 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:34.763 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:34.763 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:34.763 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:34.763 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:34.763 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:35.587 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:35.587 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:35.588 W/CameraX ( 2376): Retry init. Start time 81511 current time 83195
+12-21 14:23:35.588 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:35.588 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:35.588 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:35.588 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:35.588 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:35.588 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:36.270 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:36.270 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:36.273 W/CameraX ( 2376): Retry init. Start time 81511 current time 83879
+12-21 14:23:36.273 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:36.273 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:36.273 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:36.273 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:36.273 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:36.273 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:36.926 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:36.926 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:36.930 W/CameraX ( 2376): Retry init. Start time 81511 current time 84537
+12-21 14:23:36.930 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:36.930 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:36.930 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:36.930 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:36.930 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:36.930 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:37.575 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:37.575 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:37.577 W/CameraX ( 2376): Retry init. Start time 81511 current time 85184
+12-21 14:23:37.577 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:37.577 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:37.577 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:37.577 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:37.577 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:37.577 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:37.683 I/thub.fyro.argus( 2376): Background concurrent copying GC freed 40551(2669KB) AllocSpace objects, 6(248KB) LOS objects, 49% free, 4113KB/8227KB, paused 39us,9us total 499.646ms
+12-21 14:23:38.106 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:38.106 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:38.107 W/CameraX ( 2376): Retry init. Start time 81511 current time 85715
+12-21 14:23:38.107 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:38.107 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:38.107 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:38.107 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:38.107 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:38.107 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:38.506 W/ProcessStats(  531): Tracking association SourceState{f795c34 io.github.fyro.argus/10192 BTop #1698} whose proc state 2 is better than process ProcessState{d4b2afd com.google.android.gms.persistent/10129 pkg=com.google.android.gms} proc state 4 (7637 skipped)
+12-21 14:23:38.631 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:38.631 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:38.633 W/CameraX ( 2376): Retry init. Start time 81511 current time 86240
+12-21 14:23:38.633 W/CameraX ( 2376): androidx.camera.core.impl.CameraValidator$CameraIdListIncorrectException: Expected camera missing from device.
+12-21 14:23:38.633 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:142)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at java.lang.Thread.run(Thread.java:1012)
+12-21 14:23:38.633 W/CameraX ( 2376): Caused by: java.lang.IllegalArgumentException: No available camera can be found
+12-21 14:23:38.633 W/CameraX ( 2376): 	at androidx.camera.core.CameraSelector.select(CameraSelector.java:107)
+12-21 14:23:38.633 W/CameraX ( 2376): 	at androidx.camera.core.impl.CameraValidator.validateCameras(CameraValidator.java:123)
+12-21 14:23:38.633 W/CameraX ( 2376): 	... 5 more
+12-21 14:23:38.653 V/WindowManager(  531):     info={id=11 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{39d7ee9 Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}}} m=CHANGE f=NONE p=WCT{RemoteToken{7f0376e DefaultTaskDisplayArea@113289380}} leash=Surface(name=Task=7)/@0xebdcb21 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:0},{WCT{RemoteToken{7f0376e DefaultTaskDisplayArea@113289380}} m=CHANGE f=NONE p=WCT{RemoteToken{f3f4e0f Display{#0 state=ON size=2400x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xbad3c1c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{f3f4e0f Display{#0 state=ON size=2400x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x24bdc7b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:3}]}
+12-21 14:23:39.500 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:393)
+12-21 14:23:39.500 W/CameraValidator( 2376): 	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-21 14:23:39.500 E/CameraX ( 2376): The device might underreport the amount of the cameras. Finish the initialize task since we are already reaching the maximum number of retries.
+12-21 14:23:40.380 I/GoogleInputMethodService( 1562): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.fyro.argus fieldId=0 fieldName=null extras=null}, true)
+12-21 14:23:41.537 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{d5b032 com.google.android.gm/10145} BLOCKED
+12-21 14:23:41.542 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{f577183 com.google.android.dialer/10128} BLOCKED
+12-21 14:23:41.893 I/CameraService(  461): CameraService::connect call (PID 2376 "io.github.fyro.argus", camera ID 1) and Camera API version 2
+12-21 14:23:42.029 I/Camera2ClientBase(  461): Camera 1: Opened. Client: io.github.fyro.argus (PID 2376, UID 10192)
+12-21 14:23:43.181 D/ActivityTaskManager(  531): Skipping, user setup not complete: Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}
+12-21 14:23:44.966 W/thub.fyro.argus( 2376): Verification of void androidx.camera.video.internal.DebugUtils.dumpVideoCapabilities(java.lang.StringBuilder, android.media.MediaCodecInfo$VideoCapabilities, android.media.MediaFormat) took 116.422ms (3959.71 bytecodes/s) (8400B approximate peak alloc)
+12-21 14:23:48.761 W/ProcessStats(  531): Tracking association SourceState{f795c34 io.github.fyro.argus/10192 BTop #1945} whose proc state 2 is better than process ProcessState{d4b2afd com.google.android.gms.persistent/10129 pkg=com.google.android.gms} proc state 4 (587 skipped)
+12-21 14:23:49.170 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{48f4ce9 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-21 14:23:49.230 I/AppsFilter(  531): interaction: PackageSetting{6248a5a io.github.fyro.argus/10192} -> PackageSetting{fa8ed6e com.google.android.rkpdapp/10176} BLOCKED
+12-21 14:23:49.584 I/AiAiEcho( 1705): AppFetcherImplV2 updateApps package:[io.github.fyro.argus], userId:[0], reason:[package is added.].
+12-21 14:23:55.278 I/thub.fyro.argus( 2376): Background young concurrent copying GC freed 53373(2825KB) AllocSpace objects, 0(0B) LOS objects, 33% free, 5489KB/8227KB, paused 44us,12us total 271.758ms
+12-21 14:23:56.281 E/ActivityManager(  531):   9.2% 2376/io.github.fyro.argus: 4.2% user + 4.9% kernel / faults: 4779 minor 195 major
+12-21 14:23:58.966 W/ProcessStats(  531): Tracking association SourceState{f795c34 io.github.fyro.argus/10192 BTop #2009} whose proc state 2 is better than process ProcessState{d4b2afd com.google.android.gms.persistent/10129 pkg=com.google.android.gms} proc state 4 (107 skipped)
+12-21 14:24:00.116 D/ActivityTaskManager(  531): Skipping, user setup not complete: Task{c44cf63 #7 type=standard A=10192:io.github.fyro.argus}

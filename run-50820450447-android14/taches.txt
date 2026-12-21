@@ -1,0 +1,20 @@
+  JOB #u0a192/4201: a0b2cf0 io.github.fyro.argus/.ChargingJobService
+    u0a192 tag=*job*/io.github.fyro.argus/.ChargingJobService#4201
+    Source: uid=u0a192 user=0 pkg=io.github.fyro.argus
+    JobInfo:
+      Service: io.github.fyro.argus/.ChargingJobService
+      PERSISTED
+      Priority: 300 [DEFAULT]
+      Requires: charging=true batteryNotLow=false deviceIdle=false
+--
+  ##u0a192/4201 from u0a192 active: io.github.fyro.argus [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a170/-300 from u0a170 active: com.google.android.providers.media.module [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/3 from u0a156 active: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/2 from u0a156 active: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+--
+  ##u0a192/4201 from u0a192: io.github.fyro.argus RUNNABLE
+  ##u0a170/-300 from u0a170: com.google.android.providers.media.module RUNNABLE
+  ##u0a156/3 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+  ##u0a156/2 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+--
+    <0>io.github.fyro.argus

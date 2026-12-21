@@ -1,0 +1,7 @@
+== Avant branchement
+      topResumedActivity=ActivityRecord{309305d u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+  * ServiceRecord{9e1c93b u0 io.github.fyro.argus/.RecordingService}
+== Après branchement
+    topResumedActivity=ActivityRecord{fe031d u0 io.github.fyro.argus/.MainActivity t7}
+  * ServiceRecord{e8408ac u0 io.github.fyro.argus/.RecordingService}
+    isForeground=true foregroundId=1 types=000000C8 foregroundNoti=Notification(channel=recording shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0x00000000 actions=2 vis=PRIVATE)
