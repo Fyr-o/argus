@@ -25,7 +25,11 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
   et s'arrête 3 minutes après le débranchement (réglable). Le démarrage au branchement
   marche sur Android 6 et 7 (le J5) ; Android 8 et plus le bloquent quand l'appli est fermée.
 
-Pas encore fait : baisse de qualité automatique vers 45 °C, écran de relecture des clips.
+- Bouton CLIPS : liste des clips protégés et de la boucle, avec miniature et durée.
+  Toucher un clip le lit ; boutons Protéger / Libérer, Partager, Carte (ouvre la position
+  du début du clip) et Supprimer.
+
+Pas encore fait : baisse de qualité automatique vers 45 °C, premier lancement guidé.
 
 ## Où sont les vidéos
 

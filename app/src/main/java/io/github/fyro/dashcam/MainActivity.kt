@@ -68,6 +68,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnLock.setOnClickListener { lockNow() }
         binding.btnBlackout.setOnClickListener { setBlackout(true) }
         binding.blackout.setOnClickListener { setBlackout(false) }
+        binding.btnClips.setOnClickListener {
+            startActivity(Intent(this, GalleryActivity::class.java))
+        }
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }

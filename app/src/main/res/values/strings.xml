@@ -8,6 +8,26 @@
     <string name="btn_locking">PROTECTION…</string>
     <string name="btn_blackout">Écran noir</string>
     <string name="btn_settings">Réglages</string>
+    <string name="btn_clips">Clips</string>
+
+    <string name="gallery_title">Clips</string>
+    <string name="gallery_locked">Protégés (%1$d)</string>
+    <string name="gallery_locked_empty">Aucun clip protégé. Un choc ou le bouton PROTÉGER en ajoute ici.</string>
+    <string name="gallery_loop">Boucle (%1$d segments, %2$s) : effacés au fur et à mesure</string>
+    <string name="gallery_loop_empty">Aucun segment pour l\'instant.</string>
+    <string name="gallery_path">Dossier : %1$s</string>
+    <string name="gallery_badge_locked">PROTÉGÉ</string>
+    <string name="gallery_play">Lire le clip</string>
+    <string name="gallery_lock">Protéger</string>
+    <string name="gallery_unlock">Libérer</string>
+    <string name="gallery_share">Partager</string>
+    <string name="gallery_map">Carte</string>
+    <string name="gallery_delete">Supprimer</string>
+    <string name="gallery_delete_title">Supprimer ce clip ?</string>
+    <string name="gallery_delete_message">Le clip du %1$s sera effacé définitivement.</string>
+    <string name="gallery_no_gps">Pas de position GPS pour ce clip.</string>
+    <string name="gallery_no_app">Aucune appli ne peut ouvrir ça sur ce téléphone.</string>
+    <string name="gallery_action_failed">Impossible : le fichier a peut-être déjà bougé.</string>
     <string name="blackout_hint">Toucher pour rallumer</string>
 
     <string name="status_idle">À l\'arrêt</string>

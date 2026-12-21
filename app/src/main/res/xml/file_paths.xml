@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Les vidéos peuvent être sur la carte microSD : on autorise tout le stockage de l'appli. -->
+    <external-files-path name="videos" path="." />
+    <root-path name="sd" path="." />
+</paths>

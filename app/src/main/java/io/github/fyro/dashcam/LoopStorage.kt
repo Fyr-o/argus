@@ -79,6 +79,22 @@ class LoopStorage(root: File) {
         return target
     }
 
+    /** Remet un clip protégé dans la boucle, où il finira effacé. */
+    fun unlock(file: File): File? {
+        if (!file.exists() || file.parentFile != lockedDir) return null
+        val target = File(loopDir, file.name)
+        if (!file.renameTo(target)) return null
+        val track = File(file.path.removeSuffix(".mp4") + ".gpx")
+        if (track.exists()) track.renameTo(File(loopDir, track.name))
+        return target
+    }
+
+    /** Efface un clip et sa trace GPS. */
+    fun delete(file: File): Boolean {
+        File(file.path.removeSuffix(".mp4") + ".gpx").delete()
+        return file.delete()
+    }
+
     private fun listVideos(dir: File): List<File> =
         (dir.listFiles { f -> f.isFile && f.name.endsWith(".mp4") } ?: emptyArray())
             .sortedBy { it.name }

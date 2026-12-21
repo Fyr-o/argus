@@ -90,6 +90,15 @@
             android:text="@string/btn_blackout" />
 
         <Button
+            android:id="@+id/btnClips"
+            android:backgroundTint="#424242"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/btn_clips" />
+
+        <Button
             android:id="@+id/btnSettings"
             android:backgroundTint="#424242"
             android:layout_width="0dp"
