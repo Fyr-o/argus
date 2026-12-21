@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Fyr-o/argus-dashcam/actions/workflows/build.yml"><img src="https://github.com/Fyr-o/argus-dashcam/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-  <a href="https://github.com/Fyr-o/argus-dashcam/actions/workflows/emulator.yml"><img src="https://github.com/Fyr-o/argus-dashcam/actions/workflows/emulator.yml/badge.svg" alt="Test sur téléphone virtuel"></a>
+  <a href="https://github.com/Fyr-o/argus/actions/workflows/build.yml"><img src="https://github.com/Fyr-o/argus/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/Fyr-o/argus/actions/workflows/emulator.yml"><img src="https://github.com/Fyr-o/argus/actions/workflows/emulator.yml/badge.svg" alt="Test sur téléphone virtuel"></a>
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 6.0+">
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT"></a>
@@ -67,7 +67,7 @@ touche, et met de côté les vidéos utiles en cas d'incident.
 
 ## 📥 Installation
 
-1. **Télécharger l'APK** : page [Releases](https://github.com/Fyr-o/argus-dashcam/releases/latest),
+1. **Télécharger l'APK** : page [Releases](https://github.com/Fyr-o/argus/releases/latest),
    fichier `Argus-x.y.z.apk`, directement depuis le téléphone.
 2. **L'installer** : ouvrir le fichier. Android demande d'autoriser l'installation depuis
    cette source. Les mises à jour s'installent par-dessus, sans perdre vidéos ni réglages.

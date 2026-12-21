@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "argus-dashcam"
+rootProject.name = "argus"
 include(":app")
