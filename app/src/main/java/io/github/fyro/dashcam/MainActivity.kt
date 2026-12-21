@@ -157,6 +157,9 @@ class MainActivity : AppCompatActivity() {
         } else {
             lines += getString(R.string.status_idle)
         }
+        if (status.recording && status.tripDistanceM > 0) {
+            lines += getString(R.string.status_trip, Trip.distanceLabel(status.tripDistanceM))
+        }
         lines += getString(R.string.status_locked, status.lockedCount)
         status.batteryTempC?.let { lines += getString(R.string.status_temp, it) }
         status.message?.let { lines += it }

@@ -32,7 +32,10 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
 - Passe en 720p au segment suivant si la batterie atteint 45 °C, et revient en 1080p sous 40 °C.
 - Au premier lancement, un écran guide : autorisations, fixation du téléphone, branchement.
 
-Prévu ensuite : compteur de trajets, copie des clips sur l'ordinateur par Wi-Fi.
+- Compteur de trajets : distance du trajet en cours à l'écran, et un carnet (Clips › Trajets)
+  avec date, durée, distance, vitesse moyenne et maximale de chaque trajet de plus de 200 m.
+
+Prévu ensuite : copie des clips sur l'ordinateur par Wi-Fi.
 
 ## Où sont les vidéos
 

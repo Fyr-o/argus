@@ -78,6 +78,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private var gpx: GpxWriter? = null
     private var overlay: VideoOverlay? = null
     private var overlayFailed = false
+    private var trip: TripTracker? = null
 
     private var sensorManager: SensorManager? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -143,10 +144,12 @@ class RecordingService : LifecycleService(), SensorEventListener {
         lockTracker.reset()
         thermal.reset()
         rebindPending = false
+        trip = TripTracker(System.currentTimeMillis())
         startMonitoring()
         DashcamState.update {
             it.copy(
                 storagePath = root.absolutePath,
+                tripDistanceM = 0.0,
                 lockedCount = storage?.lockedSegments()?.size ?: 0,
                 message = null,
             )
@@ -322,6 +325,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
     }
 
     private fun finishStop() {
+        saveTrip()
         active = false
         stopping = false
         lockTracker.reset()
@@ -372,6 +376,17 @@ class RecordingService : LifecycleService(), SensorEventListener {
 
     // ---- GPS ---------------------------------------------------------------------------
 
+    private fun saveTrip() {
+        val t = trip?.finish(System.currentTimeMillis()) ?: return
+        trip = null
+        if (t.distanceM < TripTracker.MIN_TRIP_M) return
+        try {
+            TripsActivity.log(this).append(t)
+        } catch (e: Exception) {
+            Log.w(TAG, "Carnet de trajets", e)
+        }
+    }
+
     private fun openTrack(video: File) {
         closeTrack()
         if (locationTracker == null) return
@@ -399,7 +414,8 @@ class RecordingService : LifecycleService(), SensorEventListener {
             Log.w(TAG, "Écriture de la trace GPS", e)
             gpx = null
         }
-        DashcamState.update { it.copy(gps = fix) }
+        trip?.add(fix)
+        DashcamState.update { it.copy(gps = fix, tripDistanceM = trip?.distanceM ?: 0.0) }
     }
 
     // ---- Capteur de choc, chaleur, batterie -----------------------------------------

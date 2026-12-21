@@ -25,6 +25,13 @@
     <string name="onboarding_step3_text">Sur l\'allume-cigare : l\'enregistrement démarre tout seul, et s\'arrête quelques minutes après avoir coupé le contact. En cas de choc, le clip est gardé.</string>
     <string name="onboarding_done">C\'EST PARTI</string>
 
+    <string name="trips_title">Trajets</string>
+    <string name="trips_summary">%1$d trajets · %2$s · %3$s au volant</string>
+    <string name="trips_line">%1$s en %2$s · moyenne %3$d km/h · max %4$d km/h</string>
+    <string name="trips_empty">Aucun trajet pour l\'instant. Ils s\'ajoutent tout seuls à la fin de chaque enregistrement de plus de 200 m.</string>
+    <string name="trips_clear">Effacer</string>
+    <string name="trips_clear_title">Effacer tout le carnet de trajets ?</string>
+
     <string name="gallery_title">Clips</string>
     <string name="gallery_locked">Protégés (%1$d)</string>
     <string name="gallery_locked_empty">Aucun clip protégé. Un choc ou le bouton PROTÉGER en ajoute ici.</string>
@@ -47,6 +54,7 @@
 
     <string name="status_idle">À l\'arrêt</string>
     <string name="status_recording">Enregistrement · segment %1$02d:%2$02d</string>
+    <string name="status_trip">Trajet : %1$s</string>
     <string name="status_locked">Clips protégés : %1$d</string>
     <string name="status_temp">Batterie : %1$.0f °C</string>
 

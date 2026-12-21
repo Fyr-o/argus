@@ -45,6 +45,11 @@
             android:theme="@style/Theme.Dashcam.Fullscreen" />
 
         <activity
+            android:name=".TripsActivity"
+            android:exported="false"
+            android:parentActivityName=".GalleryActivity" />
+
+        <activity
             android:name=".GalleryActivity"
             android:exported="false"
             android:label="@string/gallery_title"
