@@ -31,6 +31,9 @@ class DashcamSettings(private val context: Context) {
     val shockThresholdG: Float
         get() = prefs.getString(KEY_SHOCK_G, "2.0")?.toFloatOrNull() ?: 2.0f
 
+    val overlayEnabled: Boolean
+        get() = prefs.getBoolean(KEY_OVERLAY, true)
+
     val useSdCard: Boolean
         get() = prefs.getBoolean(KEY_USE_SD, true)
 
@@ -55,6 +58,7 @@ class DashcamSettings(private val context: Context) {
         const val KEY_AUDIO = "audio"
         const val KEY_SHOCK_G = "shock_threshold_g"
         const val KEY_USE_SD = "use_sd_card"
+        const val KEY_OVERLAY = "overlay"
 
         /** Espace libre minimal à laisser sur le support, en plus du plafond de boucle. */
         const val MIN_FREE_BYTES = 500L * 1024 * 1024

@@ -28,6 +28,7 @@ import android.util.Log
 import android.view.Surface
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.Preview
+import androidx.camera.core.UseCaseGroup
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.FallbackStrategy
 import androidx.camera.video.FileOutputOptions
@@ -41,6 +42,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import java.io.File
+import java.io.FileWriter
 
 /**
  * Service au premier plan qui filme en boucle, même écran éteint.
@@ -69,6 +71,11 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private var lastFinalized: File? = null
     private val lockTracker = LockTracker()
     private val shockDetector = ShockDetector(thresholdG = 2.0f)
+
+    private var locationTracker: LocationTracker? = null
+    private var gpx: GpxWriter? = null
+    private var overlay: VideoOverlay? = null
+    private var overlayFailed = false
 
     private var sensorManager: SensorManager? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -136,26 +143,13 @@ class RecordingService : LifecycleService(), SensorEventListener {
             )
         }
 
+        overlayFailed = false
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener({
             if (!active) return@addListener
             try {
-                val provider = future.get()
-                cameraProvider = provider
-                val recorder = Recorder.Builder()
-                    .setQualitySelector(
-                        QualitySelector.from(
-                            settings.quality,
-                            FallbackStrategy.lowerQualityOrHigherThan(androidx.camera.video.Quality.SD),
-                        ),
-                    )
-                    .build()
-                val capture = VideoCapture.Builder(recorder)
-                    .setTargetRotation(Surface.ROTATION_90)
-                    .build()
-                provider.unbindAll()
-                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
-                videoCapture = capture
+                cameraProvider = future.get()
+                bindCamera(withOverlay = settings.overlayEnabled)
                 startSegment()
             } catch (e: Exception) {
                 Log.e(TAG, "Caméra indisponible", e)
@@ -164,6 +158,63 @@ class RecordingService : LifecycleService(), SensorEventListener {
             }
         }, ContextCompat.getMainExecutor(this))
     }
+
+    /**
+     * Branche la caméra. L'incrustation passe par un effet OpenGL de CameraX ;
+     * si le téléphone le refuse, on filme quand même, sans incrustation.
+     */
+    private fun bindCamera(withOverlay: Boolean) {
+        val provider = cameraProvider ?: return
+        val recorder = Recorder.Builder()
+            .setQualitySelector(
+                QualitySelector.from(
+                    settings.quality,
+                    FallbackStrategy.lowerQualityOrHigherThan(androidx.camera.video.Quality.SD),
+                ),
+            )
+            .build()
+        val capture = VideoCapture.Builder(recorder)
+            .setTargetRotation(Surface.ROTATION_90)
+            .build()
+        provider.unbindAll()
+        overlay?.close()
+        overlay = null
+
+        if (withOverlay && !overlayFailed) {
+            try {
+                val o = VideoOverlay({ locationTracker?.lastFix }) { onOverlayError() }
+                val group = UseCaseGroup.Builder()
+                    .addUseCase(preview)
+                    .addUseCase(capture)
+                    .addEffect(o.effect)
+                    .build()
+                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, group)
+                overlay = o
+                videoCapture = capture
+                return
+            } catch (e: Exception) {
+                Log.w(TAG, "Incrustation non supportée, on filme sans", e)
+                overlayFailed = true
+                provider.unbindAll()
+            }
+        }
+        provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
+        videoCapture = capture
+    }
+
+    /** L'effet a planté en cours de route : on relance la caméra sans incrustation. */
+    private fun onOverlayError() {
+        if (overlayFailed || !active) return
+        overlayFailed = true
+        DashcamState.update { it.copy(message = getString(R.string.msg_overlay_failed)) }
+        restartWithoutOverlay = true
+        recording?.stop() ?: run {
+            bindCamera(withOverlay = false)
+            startSegment()
+        }
+    }
+
+    private var restartWithoutOverlay = false
 
     @SuppressLint("MissingPermission")
     private fun startSegment() {
@@ -192,11 +243,13 @@ class RecordingService : LifecycleService(), SensorEventListener {
         recording = pending.start(ContextCompat.getMainExecutor(this)) { event ->
             if (event is VideoRecordEvent.Finalize) onSegmentFinalized(file, event)
         }
+        openTrack(file)
         DashcamState.update { it.copy(recording = true, segmentStartedAt = System.currentTimeMillis()) }
     }
 
     private fun onSegmentFinalized(file: File, event: VideoRecordEvent.Finalize) {
         recording = null
+        closeTrack()
         val error = event.error
         val usable = error == VideoRecordEvent.Finalize.ERROR_NONE ||
             error == VideoRecordEvent.Finalize.ERROR_DURATION_LIMIT_REACHED ||
@@ -215,12 +268,17 @@ class RecordingService : LifecycleService(), SensorEventListener {
             }
         } else {
             file.delete()
+            File(file.path.removeSuffix(".mp4") + ".gpx").delete()
         }
 
         // Fermeture tardive après l'arrêt complet du service : rien à relancer.
         if (!active) return
 
         if (!stopping && error != VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
+            if (restartWithoutOverlay) {
+                restartWithoutOverlay = false
+                bindCamera(withOverlay = false)
+            }
             startSegment()
         } else {
             if (error == VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
@@ -253,8 +311,11 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private fun releaseResources() {
         recording?.close()
         recording = null
+        closeTrack()
         cameraProvider?.unbindAll()
         videoCapture = null
+        overlay?.close()
+        overlay = null
         stopMonitoring()
     }
 
@@ -286,6 +347,38 @@ class RecordingService : LifecycleService(), SensorEventListener {
         }
     }
 
+    // ---- GPS ---------------------------------------------------------------------------
+
+    private fun openTrack(video: File) {
+        closeTrack()
+        if (locationTracker == null) return
+        gpx = try {
+            GpxWriter(FileWriter(File(video.path.removeSuffix(".mp4") + ".gpx")), video.nameWithoutExtension)
+        } catch (e: Exception) {
+            Log.w(TAG, "Trace GPS impossible", e)
+            null
+        }
+    }
+
+    private fun closeTrack() {
+        try {
+            gpx?.close()
+        } catch (e: Exception) {
+            Log.w(TAG, "Fermeture de la trace GPS", e)
+        }
+        gpx = null
+    }
+
+    private fun onFix(fix: GpsFix) {
+        try {
+            gpx?.add(fix)
+        } catch (e: Exception) {
+            Log.w(TAG, "Écriture de la trace GPS", e)
+            gpx = null
+        }
+        DashcamState.update { it.copy(gps = fix) }
+    }
+
     // ---- Capteur de choc, chaleur, batterie -----------------------------------------
 
     @SuppressLint("WakelockTimeout")
@@ -295,6 +388,14 @@ class RecordingService : LifecycleService(), SensorEventListener {
             sm.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
         }
         sensorManager = sm
+
+        if (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            val tracker = LocationTracker(this, ::onFix)
+            locationTracker = tracker
+            if (!tracker.start()) {
+                DashcamState.update { it.copy(message = getString(R.string.msg_gps_off)) }
+            }
+        }
 
         ContextCompat.registerReceiver(
             this, batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED),
@@ -312,6 +413,9 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private fun stopMonitoring() {
         sensorManager?.unregisterListener(this)
         sensorManager = null
+        locationTracker?.stop()
+        locationTracker = null
+        DashcamState.update { it.copy(gps = null) }
         if (batteryReceiverRegistered) {
             unregisterReceiver(batteryReceiver)
             batteryReceiverRegistered = false
@@ -365,6 +469,9 @@ class RecordingService : LifecycleService(), SensorEventListener {
             types = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
             if (settings.audioEnabled && hasPermission(Manifest.permission.RECORD_AUDIO)) {
                 types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            }
+            if (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
+                types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
             }
         }
         ServiceCompat.startForeground(

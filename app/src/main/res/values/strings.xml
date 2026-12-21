@@ -29,12 +29,16 @@
     <string name="msg_camera_error">Caméra indisponible : %1$s</string>
     <string name="msg_storage_full">Mémoire pleine : libère de la place ou supprime des clips protégés.</string>
     <string name="msg_overheat">Arrêt : téléphone trop chaud (%1$.0f °C).</string>
+    <string name="msg_overlay_failed">Incrustation désactivée : ce téléphone ne la supporte pas. L\'enregistrement continue.</string>
+    <string name="msg_gps_off">GPS désactivé : active la localisation pour la vitesse et la position.</string>
     <string name="msg_low_battery">Arrêt : batterie presque vide et téléphone débranché.</string>
 
     <string name="settings_title">Réglages</string>
     <string name="pref_cat_video">Vidéo</string>
     <string name="pref_quality">Qualité</string>
     <string name="pref_segment">Durée d\'un segment</string>
+    <string name="pref_overlay">Incruster date, vitesse et position</string>
+    <string name="pref_overlay_summary">Écrites dans la vidéo, en haut à droite</string>
     <string name="pref_audio">Enregistrer le son</string>
     <string name="pref_audio_summary">Désactivé par défaut pour ne pas enregistrer les passagers</string>
     <string name="pref_cat_storage">Stockage</string>

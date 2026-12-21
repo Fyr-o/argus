@@ -13,6 +13,7 @@ data class DashcamStatus(
     val lastLockReason: String? = null,
     val batteryTempC: Float? = null,
     val storagePath: String? = null,
+    val gps: GpsFix? = null,
     val message: String? = null,
 )
 

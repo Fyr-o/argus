@@ -18,8 +18,11 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
 - Écrit sur la carte microSD si elle est présente.
 - Coupe l'enregistrement si la batterie dépasse 55 °C, ou si elle tombe sous 10 % téléphone débranché.
 - Son coupé par défaut.
+- Incruste la date, l'heure, la vitesse et la position GPS dans la vidéo (en haut à droite),
+  et écrit une trace GPS (`.gpx`) à côté de chaque segment. Si le téléphone ne supporte pas
+  l'incrustation, il filme sans.
 
-Pas encore fait : incrustation date/vitesse/GPS, démarrage automatique au branchement,
+Pas encore fait : démarrage automatique au branchement,
 baisse de qualité automatique vers 45 °C, écran de relecture des clips.
 
 ## Où sont les vidéos

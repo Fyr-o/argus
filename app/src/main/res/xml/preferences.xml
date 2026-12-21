@@ -17,6 +17,11 @@
             app:defaultValue="2"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreferenceCompat
+            app:key="overlay"
+            app:title="@string/pref_overlay"
+            app:summary="@string/pref_overlay_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
             app:key="audio"
             app:title="@string/pref_audio"
             app:summary="@string/pref_audio_summary"
