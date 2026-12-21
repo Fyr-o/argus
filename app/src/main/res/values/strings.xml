@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dash cam</string>
+    <string name="app_name">Argus</string>
 
     <string name="btn_start">Démarrer</string>
     <string name="btn_stop">Arrêter</string>
@@ -10,7 +10,7 @@
     <string name="btn_settings">Réglages</string>
     <string name="btn_clips">Clips</string>
 
-    <string name="onboarding_title">Bienvenue dans Dash cam</string>
+    <string name="onboarding_title">Bienvenue dans Argus</string>
     <string name="onboarding_intro">Trois étapes, une seule fois. Ensuite le téléphone filme tout seul à chaque trajet.</string>
     <string name="onboarding_step1_title">1. Autoriser</string>
     <string name="onboarding_step1_text">La caméra pour filmer, la position pour la vitesse et le trajet. Les vidéos restent sur le téléphone.</string>
@@ -33,7 +33,6 @@
     <string name="wifi_not_connected_hint">Connecte le téléphone au même Wi-Fi que l\'ordinateur (celui de la maison), puis reviens ici.</string>
     <string name="wifi_error">Partage impossible</string>
     <string name="trips_title">Trajets</string>
-    <string name="trips_summary">%1$d trajets · %2$s · %3$s au volant</string>
     <string name="trips_line">%1$s en %2$s · moyenne %3$d km/h · max %4$d km/h</string>
     <string name="trips_empty">Aucun trajet pour l\'instant. Ils s\'ajoutent tout seuls à la fin de chaque enregistrement de plus de 200 m.</string>
     <string name="trips_clear">Effacer</string>
@@ -104,6 +103,10 @@
     <string name="pref_cat_shock">Détection de choc</string>
     <string name="pref_shock">Seuil de déclenchement</string>
     <string name="pref_shock_summary">Plus bas = plus sensible (les nids-de-poule peuvent déclencher)</string>
+    <plurals name="trips_summary">
+        <item quantity="one">%1$d trajet · %2$s · %3$s au volant</item>
+        <item quantity="other">%1$d trajets · %2$s · %3$s au volant</item>
+    </plurals>
     <plurals name="notif_auto_stop">
         <item quantity="one">Débranché : arrêt dans %1$d minute</item>
         <item quantity="other">Débranché : arrêt dans %1$d minutes</item>

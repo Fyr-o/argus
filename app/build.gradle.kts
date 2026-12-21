@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.fyro.dashcam"
+    namespace = "io.github.fyro.argus"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.fyro.dashcam"
+        applicationId = "io.github.fyro.argus"
         // Galaxy J5 2016 : Android 6.0.1 d'origine, 7.1.1 après mise à jour.
         minSdk = 23
         targetSdk = 36
