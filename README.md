@@ -21,9 +21,11 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
 - Incruste la date, l'heure, la vitesse et la position GPS dans la vidéo (en haut à droite),
   et écrit une trace GPS (`.gpx`) à côté de chaque segment. Si le téléphone ne supporte pas
   l'incrustation, il filme sans.
+- Démarre tout seul quand le téléphone est branché (ou au redémarrage s'il est branché),
+  et s'arrête 3 minutes après le débranchement (réglable). Le démarrage au branchement
+  marche sur Android 6 et 7 (le J5) ; Android 8 et plus le bloquent quand l'appli est fermée.
 
-Pas encore fait : démarrage automatique au branchement,
-baisse de qualité automatique vers 45 °C, écran de relecture des clips.
+Pas encore fait : baisse de qualité automatique vers 45 °C, écran de relecture des clips.
 
 ## Où sont les vidéos
 

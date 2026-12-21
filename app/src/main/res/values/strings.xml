@@ -41,6 +41,10 @@
     <string name="pref_overlay_summary">Écrites dans la vidéo, en haut à droite</string>
     <string name="pref_audio">Enregistrer le son</string>
     <string name="pref_audio_summary">Désactivé par défaut pour ne pas enregistrer les passagers</string>
+    <string name="pref_cat_auto">Automatique</string>
+    <string name="pref_auto_start">Démarrer en branchant le téléphone</string>
+    <string name="pref_auto_start_summary">Et au redémarrage du téléphone s\'il est branché</string>
+    <string name="pref_auto_stop">Arrêter après le débranchement</string>
     <string name="pref_cat_storage">Stockage</string>
     <string name="pref_max_loop">Espace réservé à la boucle</string>
     <string name="pref_use_sd">Utiliser la carte microSD</string>
@@ -48,4 +52,8 @@
     <string name="pref_cat_shock">Détection de choc</string>
     <string name="pref_shock">Seuil de déclenchement</string>
     <string name="pref_shock_summary">Plus bas = plus sensible (les nids-de-poule peuvent déclencher)</string>
+    <plurals name="notif_auto_stop">
+        <item quantity="one">Débranché : arrêt dans %1$d minute</item>
+        <item quantity="other">Débranché : arrêt dans %1$d minutes</item>
+    </plurals>
 </resources>

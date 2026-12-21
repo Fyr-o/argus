@@ -34,6 +34,13 @@ class DashcamSettings(private val context: Context) {
     val overlayEnabled: Boolean
         get() = prefs.getBoolean(KEY_OVERLAY, true)
 
+    val autoStart: Boolean
+        get() = prefs.getBoolean(KEY_AUTO_START, true)
+
+    /** Délai avant l'arrêt après débranchement, en ms ; 0 = ne jamais arrêter seul. */
+    val autoStopDelayMillis: Long
+        get() = (prefs.getString(KEY_AUTO_STOP_MINUTES, "3")?.toLongOrNull() ?: 3L) * 60_000L
+
     val useSdCard: Boolean
         get() = prefs.getBoolean(KEY_USE_SD, true)
 
@@ -59,6 +66,8 @@ class DashcamSettings(private val context: Context) {
         const val KEY_SHOCK_G = "shock_threshold_g"
         const val KEY_USE_SD = "use_sd_card"
         const val KEY_OVERLAY = "overlay"
+        const val KEY_AUTO_START = "auto_start"
+        const val KEY_AUTO_STOP_MINUTES = "auto_stop_minutes"
 
         /** Espace libre minimal à laisser sur le support, en plus du plafond de boucle. */
         const val MIN_FREE_BYTES = 500L * 1024 * 1024

@@ -80,6 +80,11 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private var sensorManager: SensorManager? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var batteryReceiverRegistered = false
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val autoStop = Runnable {
+        Log.i(TAG, "Arrêt automatique après débranchement")
+        stopRecording()
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -398,9 +403,15 @@ class RecordingService : LifecycleService(), SensorEventListener {
         }
 
         ContextCompat.registerReceiver(
-            this, batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+            this, batteryReceiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_BATTERY_CHANGED)
+                addAction(Intent.ACTION_POWER_CONNECTED)
+                addAction(Intent.ACTION_POWER_DISCONNECTED)
+            },
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
+        if (!AutoStartReceiver.isPluggedIn(this)) scheduleAutoStop()
         batteryReceiverRegistered = true
 
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -420,6 +431,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
             unregisterReceiver(batteryReceiver)
             batteryReceiverRegistered = false
         }
+        handler.removeCallbacks(autoStop)
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
     }
@@ -436,6 +448,10 @@ class RecordingService : LifecycleService(), SensorEventListener {
 
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                Intent.ACTION_POWER_DISCONNECTED -> { scheduleAutoStop(); return }
+                Intent.ACTION_POWER_CONNECTED -> { cancelAutoStop(); return }
+            }
             val tenths = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
             val tempC = if (tenths == Int.MIN_VALUE) null else tenths / 10f
             val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
@@ -459,6 +475,25 @@ class RecordingService : LifecycleService(), SensorEventListener {
                 PowerPolicy.Verdict.OK -> Unit
             }
         }
+    }
+
+    // ---- Arrêt automatique au débranchement ---------------------------------------
+
+    private fun scheduleAutoStop() {
+        val delay = settings.autoStopDelayMillis
+        if (delay <= 0 || !active) return
+        handler.removeCallbacks(autoStop)
+        handler.postDelayed(autoStop, delay)
+        val minutes = (delay / 60_000).toInt()
+        val text = resources.getQuantityString(R.plurals.notif_auto_stop, minutes, minutes)
+        DashcamState.update { it.copy(message = text) }
+        updateNotification(text)
+    }
+
+    private fun cancelAutoStop() {
+        handler.removeCallbacks(autoStop)
+        DashcamState.update { it.copy(message = null) }
+        updateNotification(getString(R.string.notif_recording))
     }
 
     // ---- Notification ---------------------------------------------------------------
