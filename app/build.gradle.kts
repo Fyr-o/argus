@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.fyro.dashcam"
+    namespace = "io.github.fyro.argus"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.fyro.dashcam"
+        applicationId = "io.github.fyro.argus"
         // Galaxy J5 2016 : Android 6.0.1 d'origine, 7.1.1 après mise à jour.
         minSdk = 23
         targetSdk = 36
@@ -50,6 +50,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.1")
     implementation("androidx.preference:preference-ktx:1.2.1")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation("org.nanohttpd:nanohttpd:2.3.1")
     implementation("com.google.android.material:material:1.12.0")
 
     testImplementation("junit:junit:4.13.2")
