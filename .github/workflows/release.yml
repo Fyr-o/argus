@@ -1,9 +1,12 @@
 name: Publier une version
 
-# Pousser un tag « v1.0.0 » publie Argus-1.0.0.apk, signé, dans les Releases.
+# Publier une release « v1.0.0 » depuis GitHub (Releases > Draft a new release),
+# ou pousser un tag v1.0.0 : Argus-1.0.0.apk, signé, est ajouté à la release.
 # Sur une pull request qui touche ce fichier ou la config de build, on vérifie
 # seulement que la version release se compile (sans signature).
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*']
   pull_request:
@@ -30,6 +33,7 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "ARGUS_VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+            echo "IS_RELEASE=1" >> "$GITHUB_ENV"
           else
             echo "ARGUS_VERSION_NAME=0.0.0-test" >> "$GITHUB_ENV"
           fi
@@ -76,8 +80,15 @@ jobs:
 
           Android 6.0 minimum.
           NOTES
-          gh release create "$GITHUB_REF_NAME" "dist/Argus-${ARGUS_VERSION_NAME}.apk" \
-            --title "Argus ${ARGUS_VERSION_NAME}" --notes-file notes.md --verify-tag
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # Release créée à la main sur GitHub : on y ajoute l'APK et les instructions.
+            gh release upload "$GITHUB_REF_NAME" "dist/Argus-${ARGUS_VERSION_NAME}.apk" --clobber
+            BODY=$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)
+            if [ -z "$BODY" ]; then gh release edit "$GITHUB_REF_NAME" --notes-file notes.md; fi
+          else
+            gh release create "$GITHUB_REF_NAME" "dist/Argus-${ARGUS_VERSION_NAME}.apk" \
+              --title "Argus ${ARGUS_VERSION_NAME}" --notes-file notes.md --verify-tag
+          fi
           gh release view "$GITHUB_REF_NAME" --json url --jq .url
 
       - uses: actions/upload-artifact@v4
