@@ -5,7 +5,7 @@
     <string name="btn_start">Démarrer</string>
     <string name="btn_stop">Arrêter</string>
     <string name="btn_lock">PROTÉGER</string>
-    <string name="btn_locking">PROTECTION…</string>
+    <string name="btn_locking">PROTÉGÉ ✓</string>
     <string name="btn_blackout">Écran noir</string>
     <string name="btn_settings">Réglages</string>
     <string name="btn_clips">Clips</string>

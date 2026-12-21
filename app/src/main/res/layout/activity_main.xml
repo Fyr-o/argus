@@ -85,7 +85,8 @@
             android:enabled="false"
             android:text="@string/btn_lock"
             android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:maxLines="1" />
 
         <Button
             android:id="@+id/btnBlackout"

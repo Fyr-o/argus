@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b1f"/>
+      <stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e53935" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e53935" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="road" width="80" height="4" patternUnits="userSpaceOnUse">
+      <rect width="44" height="4" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect x="0" y="352" width="1280" height="4" fill="url(#road)"/>
+  <!-- logo : un œil / objectif -->
+  <g transform="translate(250 190)">
+    <circle r="150" fill="url(#glow)"/>
+    <path d="M-120 0 Q0 -95 120 0 Q0 95 -120 0Z" fill="none" stroke="#f5f5f5" stroke-width="10" stroke-linejoin="round"/>
+    <circle r="50" fill="#212121" stroke="#f5f5f5" stroke-width="10"/>
+    <circle r="26" fill="#e53935"/>
+    <circle cx="-9" cy="-10" r="8" fill="#ffffff" opacity="0.85"/>
+  </g>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="450" y="180" font-size="104" font-weight="800" fill="#ffffff" letter-spacing="2">Argus</text>
+    <text x="454" y="232" font-size="30" fill="#e0e0e0">La dash cam qui redonne vie à un vieux téléphone</text>
+    <g font-size="20" fill="#bdbdbd">
+      <rect x="454" y="262" width="196" height="40" rx="20" fill="none" stroke="#e53935" stroke-width="2"/>
+      <text x="552" y="289" text-anchor="middle">Boucle continue</text>
+      <rect x="664" y="262" width="176" height="40" rx="20" fill="none" stroke="#e53935" stroke-width="2"/>
+      <text x="752" y="289" text-anchor="middle">Choc = gardé</text>
+      <rect x="854" y="262" width="164" height="40" rx="20" fill="none" stroke="#e53935" stroke-width="2"/>
+      <text x="936" y="289" text-anchor="middle">GPS incrusté</text>
+      <rect x="1032" y="262" width="176" height="40" rx="20" fill="none" stroke="#e53935" stroke-width="2"/>
+      <text x="1120" y="289" text-anchor="middle">Android 6 et +</text>
+    </g>
+  </g>
+</svg>
