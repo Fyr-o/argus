@@ -1,0 +1,210 @@
+12-21 14:09:49.433 D/AndroidRuntime( 4490): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:09:49.435 D/AndroidRuntime( 4490): CheckJNI is OFF
+12-21 14:09:49.511 D/AndroidRuntime( 4490): Calling main entry com.android.commands.am.Am
+12-21 14:09:49.520 I/ActivityManager( 1666): START u0 {flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity} from uid 2000 on display 0
+12-21 14:09:49.738 D/AndroidRuntime( 4490): Shutting down VM
+12-21 14:09:49.748 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 67 lines
+12-21 14:09:49.752 I/ActivityManager( 1666): Start proc 4500:io.github.fyro.argus/u0a84 for activity io.github.fyro.argus/.MainActivity
+12-21 14:09:50.124 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:09:50.411 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:50.544 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 6 lines
+12-21 14:09:51.326 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.MainActivity: +1s586ms
+12-21 14:09:51.522 I/WindowManager( 1666): Screen frozen for +1s658ms due to Window{7517320 u0 Starting io.github.fyro.argus}
+12-21 14:09:55.126 D/AndroidRuntime( 4566): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:09:55.128 D/AndroidRuntime( 4566): CheckJNI is OFF
+12-21 14:09:55.339 D/AndroidRuntime( 4566): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:09:55.571 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:56.672 D/AndroidRuntime( 4566): Shutting down VM
+12-21 14:09:56.905 D/AndroidRuntime( 4583): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:09:56.906 D/AndroidRuntime( 4583): CheckJNI is OFF
+12-21 14:09:56.945 D/AndroidRuntime( 4583): Calling main entry com.android.commands.input.Input
+12-21 14:09:56.951 D/AndroidRuntime( 4583): Shutting down VM
+12-21 14:09:57.121 D/VoldConnector( 1666): SND -> {35 volume mkdirs /storage/emulated/0/Android/data/io.github.fyro.argus/files/Movies/}
+12-21 14:09:57.175 W/BroadcastQueue( 1666): Permission Denial: broadcasting Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } from null (pid=-1, uid=-1) requires io.github.fyro.argus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION due to registered receiver BroadcastFilter{d99be21 u0 ReceiverList{f80f488 4500 io.github.fyro.argus/10084/u0 remote:118f82b}}
+12-21 14:09:57.188 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 63 lines
+12-21 14:09:57.409 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:57.448 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 62 lines
+12-21 14:09:57.460 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 9 lines
+12-21 14:09:57.489 I/CameraService( 1390): CameraService::connect call (PID -1 "io.github.fyro.argus", camera ID 0) for HAL version default and Camera API version 1
+12-21 14:09:57.502 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:57.596 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 4 lines
+12-21 14:09:57.607 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 3 lines
+12-21 14:09:57.612 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 15 lines
+12-21 14:09:57.636 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 14 lines
+12-21 14:09:57.751 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:57.902 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:58.008 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:58.212 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 6 lines
+12-21 14:09:58.652 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 40 lines
+12-21 14:09:58.654 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:09:58.657 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:09:58.657 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:09:58.711 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 159 lines
+12-21 14:10:00.308 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 46 lines
+12-21 14:10:00.478 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:10:00.620 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:10:09.216 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 167 lines
+12-21 14:10:09.230 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 56 lines
+12-21 14:10:10.920 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 29 lines
+12-21 14:10:18.279 D/AndroidRuntime( 4814): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:10:18.283 D/AndroidRuntime( 4814): CheckJNI is OFF
+12-21 14:10:18.393 D/AndroidRuntime( 4814): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:10:18.460 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 3 lines
+12-21 14:10:18.951 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 166 lines
+12-21 14:10:19.076 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 15 lines
+12-21 14:10:19.243 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 68 lines
+12-21 14:10:28.671 D/AndroidRuntime( 4814): Shutting down VM
+12-21 14:10:29.586 D/AndroidRuntime( 4938): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:10:29.589 D/AndroidRuntime( 4938): CheckJNI is OFF
+12-21 14:10:29.672 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 4 lines
+12-21 14:10:29.719 D/AndroidRuntime( 4938): Calling main entry com.android.commands.input.Input
+12-21 14:10:29.830 D/AndroidRuntime( 4938): Shutting down VM
+12-21 14:10:29.851 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 24 lines
+12-21 14:10:30.137 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 171 lines
+12-21 14:10:30.380 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 75 lines
+12-21 14:10:39.981 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 170 lines
+12-21 14:10:41.424 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 23 lines
+12-21 14:10:41.979 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 101 lines
+12-21 14:10:49.453 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 44 lines
+12-21 14:10:49.541 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 153 lines
+12-21 14:10:52.479 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 3 lines
+12-21 14:10:58.094 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:10:58.100 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 46 lines
+12-21 14:10:58.272 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 61 lines
+12-21 14:10:58.279 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:10:58.280 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:10:58.283 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:10:58.339 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 102 lines
+12-21 14:10:58.343 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 21 lines
+12-21 14:10:58.347 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 5 lines
+12-21 14:10:58.370 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 9 lines
+12-21 14:10:58.407 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:10:58.460 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:10:58.731 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:10:58.732 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:11:01.093 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:11:04.877 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 169 lines
+12-21 14:11:04.928 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 17 lines
+12-21 14:11:05.248 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 68 lines
+12-21 14:11:11.896 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:11:13.916 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 170 lines
+12-21 14:11:14.021 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 66 lines
+12-21 14:11:18.499 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 37 lines
+12-21 14:11:23.306 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 169 lines
+12-21 14:11:23.345 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 56 lines
+12-21 14:11:24.810 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 1 line
+12-21 14:11:28.510 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 44 lines
+12-21 14:11:29.295 D/AndroidRuntime( 5510): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:11:29.297 D/AndroidRuntime( 5510): CheckJNI is OFF
+12-21 14:11:29.443 D/AndroidRuntime( 5510): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:11:34.062 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 158 lines
+12-21 14:11:34.134 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 41 lines
+12-21 14:11:40.088 D/AndroidRuntime( 5510): Shutting down VM
+12-21 14:11:40.111 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 7 lines
+12-21 14:11:40.546 D/AndroidRuntime( 5643): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:11:40.548 D/AndroidRuntime( 5643): CheckJNI is OFF
+12-21 14:11:40.666 D/AndroidRuntime( 5643): Calling main entry com.android.commands.input.Input
+12-21 14:11:40.671 D/AndroidRuntime( 5643): Shutting down VM
+12-21 14:11:40.715 I/ActivityManager( 1666): START u0 {cmp=io.github.fyro.argus/.GalleryActivity} from uid 10084 on display 0
+12-21 14:11:40.835 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:11:42.367 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 3 lines
+12-21 14:11:42.884 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.GalleryActivity: +2s117ms
+12-21 14:11:43.603 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 9 lines
+12-21 14:11:43.620 I/chatty  ( 4500): uid=10084(io.github.fyro.argus) expire 2 lines
+12-21 14:11:50.519 D/AndroidRuntime( 5838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:11:50.521 D/AndroidRuntime( 5838): CheckJNI is OFF
+12-21 14:11:50.591 D/AndroidRuntime( 5838): Calling main entry com.android.commands.input.Input
+12-21 14:11:50.621 D/AndroidRuntime( 5838): Shutting down VM
+12-21 14:11:50.782 I/CameraService( 1390): CameraService::connect call (PID -1 "io.github.fyro.argus", camera ID 0) for HAL version default and Camera API version 1
+12-21 14:11:52.244 W/DashcamService( 4500): Segment fermé avec l'erreur 4
+12-21 14:11:52.676 W/InputDispatcher( 1666): channel '4c3ed68 io.github.fyro.argus/io.github.fyro.argus.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-21 14:11:52.676 E/InputDispatcher( 1666): channel '4c3ed68 io.github.fyro.argus/io.github.fyro.argus.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-21 14:11:52.678 I/WindowManager( 1666): WIN DEATH: Window{4c3ed68 u0 io.github.fyro.argus/io.github.fyro.argus.MainActivity}
+12-21 14:11:52.678 W/InputDispatcher( 1666): Attempted to unregister already unregistered input channel '4c3ed68 io.github.fyro.argus/io.github.fyro.argus.MainActivity (server)'
+12-21 14:11:52.679 I/ActivityManager( 1666): Process io.github.fyro.argus (pid 4500) has died
+12-21 14:11:52.680 W/ActivityManager( 1666): Scheduling restart of crashed service io.github.fyro.argus/.RecordingService in 1000ms
+12-21 14:11:52.681 W/ActivityManager( 1666): Force removing ActivityRecord{9b2dafa u0 io.github.fyro.argus/.MainActivity t7}: app died, no saved state
+12-21 14:11:53.078 W/ErrorProcessor( 2396): onFatalError, processing error from engine(4)
+12-21 14:11:53.698 I/ActivityManager( 1666): Start proc 5887:io.github.fyro.argus/u0a84 for service io.github.fyro.argus/.RecordingService
+12-21 14:11:53.975 W/BroadcastQueue( 1666): Permission Denial: broadcasting Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } from null (pid=-1, uid=-1) requires io.github.fyro.argus.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION due to registered receiver BroadcastFilter{30f3df8 u0 ReceiverList{795c15b 5887 io.github.fyro.argus/10084/u0 remote:7ce786a}}
+12-21 14:11:53.987 D/CameraX ( 5887): QuirkSettings from app metadata: null
+12-21 14:11:53.987 D/CameraX ( 5887): QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-21 14:11:54.289 I/CameraService( 1390): CameraService::connect call (PID -1 "io.github.fyro.argus", camera ID 0) for HAL version default and Camera API version 1
+12-21 14:11:58.108 W/ErrorProcessor( 2396): onFatalError, processing error from engine(4)
+12-21 14:11:59.751 D/ProfileInstaller( 5887): Installing profile for io.github.fyro.argus
+12-21 14:12:03.145 W/ErrorProcessor( 2396): onFatalError, processing error from engine(4)
+12-21 14:12:08.168 W/ErrorProcessor( 2396): onFatalError, processing error from engine(4)
+12-21 14:12:13.052 D/AndroidRuntime( 6397): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:13.054 D/AndroidRuntime( 6397): CheckJNI is OFF
+12-21 14:12:13.144 D/AndroidRuntime( 6397): Calling main entry com.android.commands.am.Am
+12-21 14:12:13.147 I/ActivityManager( 1666): START u0 {flg=0x10000000 cmp=io.github.fyro.argus/.MainActivity} from uid 2000 on display 0
+12-21 14:12:13.160 D/AndroidRuntime( 6397): Shutting down VM
+12-21 14:12:13.550 W/ErrorProcessor( 2396): onFatalError, processing error from engine(4)
+12-21 14:12:14.972 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.MainActivity: +1s810ms
+12-21 14:12:15.052 I/WindowManager( 1666): Screen frozen for +1s890ms due to Window{2eb1879 u0 Starting io.github.fyro.argus}
+12-21 14:12:15.516 W/art     ( 5887): Long monitor contention with owner CameraX-core_camera_0 (5907) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1010) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 137ms
+12-21 14:12:15.537 I/CameraService( 1390): CameraService::connect call (PID -1 "io.github.fyro.argus", camera ID 0) for HAL version default and Camera API version 1
+12-21 14:12:16.633 W/DashcamService( 5887): Segment fermé avec l'erreur 4
+12-21 14:12:23.639 D/AndroidRuntime( 6450): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:23.641 D/AndroidRuntime( 6450): CheckJNI is OFF
+12-21 14:12:23.709 D/AndroidRuntime( 6450): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:12:34.022 D/AndroidRuntime( 6450): Shutting down VM
+12-21 14:12:34.277 D/AndroidRuntime( 6466): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:34.278 D/AndroidRuntime( 6466): CheckJNI is OFF
+12-21 14:12:34.316 D/AndroidRuntime( 6466): Calling main entry com.android.commands.input.Input
+12-21 14:12:34.322 D/AndroidRuntime( 6466): Shutting down VM
+12-21 14:12:34.453 W/DashcamService( 5887): Segment fermé avec l'erreur 8
+12-21 14:12:34.453 W/DashcamService( 5887): java.lang.RuntimeException: Recording was stopped before any data could be produced.
+12-21 14:12:34.453 W/DashcamService( 5887): 	at androidx.camera.video.Recorder.stop(Recorder.java:1003)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at androidx.camera.video.Recording.stopWithError(Recording.java:255)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at androidx.camera.video.Recording.close(Recording.java:213)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at androidx.camera.video.Recording.stop(Recording.java:173)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at io.github.fyro.argus.RecordingService.stopRecording(RecordingService.kt:504)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at io.github.fyro.argus.RecordingService.onStartCommand(RecordingService.kt:110)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:3326)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.app.ActivityThread.-wrap21(ActivityThread.java)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1582)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.os.Looper.loop(Looper.java:154)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at android.app.ActivityThread.main(ActivityThread.java:6119)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at java.lang.reflect.Method.invoke(Native Method)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:886)
+12-21 14:12:34.453 W/DashcamService( 5887): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:776)
+12-21 14:12:34.510 I/CameraService( 1390): CameraService::connect call (PID -1 "io.github.fyro.argus", camera ID 0) for HAL version default and Camera API version 1
+12-21 14:12:39.711 D/AndroidRuntime( 6493): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:39.712 D/AndroidRuntime( 6493): CheckJNI is OFF
+12-21 14:12:39.755 D/AndroidRuntime( 6493): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:12:41.532 I/AccessibilityNodeInfoDumper( 6493): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8000b433; boundsInParent: Rect(0, 0 - 1776, 1080); boundsInScreen: Rect(0, 0 - 1776, 1080); packageName: io.github.fyro.argus; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-21 14:12:41.541 D/AndroidRuntime( 6493): Shutting down VM
+12-21 14:12:41.743 D/AndroidRuntime( 6506): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:41.745 D/AndroidRuntime( 6506): CheckJNI is OFF
+12-21 14:12:41.783 D/AndroidRuntime( 6506): Calling main entry com.android.commands.input.Input
+12-21 14:12:41.790 D/AndroidRuntime( 6506): Shutting down VM
+12-21 14:12:41.810 I/ActivityManager( 1666): START u0 {cmp=io.github.fyro.argus/.GalleryActivity} from uid 10084 on display 0
+12-21 14:12:42.992 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.GalleryActivity: +1s175ms
+12-21 14:12:44.968 D/AndroidRuntime( 6532): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:44.969 D/AndroidRuntime( 6532): CheckJNI is OFF
+12-21 14:12:45.011 D/AndroidRuntime( 6532): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:12:46.038 I/AccessibilityNodeInfoDumper( 6532): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8001289b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 72 - 0, 72); packageName: io.github.fyro.argus; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-21 14:12:46.045 D/AndroidRuntime( 6532): Shutting down VM
+12-21 14:12:46.231 D/AndroidRuntime( 6545): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:46.233 D/AndroidRuntime( 6545): CheckJNI is OFF
+12-21 14:12:46.270 D/AndroidRuntime( 6545): Calling main entry com.android.commands.input.Input
+12-21 14:12:46.278 D/AndroidRuntime( 6545): Shutting down VM
+12-21 14:12:46.288 I/ActivityManager( 1666): START u0 {cmp=io.github.fyro.argus/.TripsActivity} from uid 10084 on display 0
+12-21 14:12:46.945 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.TripsActivity: +652ms
+12-21 14:12:49.644 D/AndroidRuntime( 6560): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:49.645 D/AndroidRuntime( 6560): CheckJNI is OFF
+12-21 14:12:49.683 D/AndroidRuntime( 6560): Calling main entry com.android.commands.input.Input
+12-21 14:12:49.692 D/AndroidRuntime( 6560): Shutting down VM
+12-21 14:12:50.875 D/AndroidRuntime( 6570): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:50.876 D/AndroidRuntime( 6570): CheckJNI is OFF
+12-21 14:12:50.917 D/AndroidRuntime( 6570): Calling main entry com.android.commands.uiautomator.Launcher
+12-21 14:12:51.935 I/AccessibilityNodeInfoDumper( 6570): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@800128a3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 72 - 0, 72); packageName: io.github.fyro.argus; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-21 14:12:51.941 D/AndroidRuntime( 6570): Shutting down VM
+12-21 14:12:52.106 D/AndroidRuntime( 6583): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 14:12:52.108 D/AndroidRuntime( 6583): CheckJNI is OFF
+12-21 14:12:52.146 D/AndroidRuntime( 6583): Calling main entry com.android.commands.input.Input
+12-21 14:12:52.152 D/AndroidRuntime( 6583): Shutting down VM
+12-21 14:12:52.170 I/ActivityManager( 1666): START u0 {cmp=io.github.fyro.argus/.WifiShareActivity} from uid 10084 on display 0
+12-21 14:12:52.941 I/ActivityManager( 1666): Displayed io.github.fyro.argus/.WifiShareActivity: +758ms

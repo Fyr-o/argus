@@ -1,0 +1,5 @@
+21/12/2026 14:09:57  Enregistrement démarré
+21/12/2026 14:10:29  Clip protégé : appui sur Protéger
+21/12/2026 14:11:53  Appli relancée par Android après un arrêt inattendu
+21/12/2026 14:11:53  Enregistrement démarré
+21/12/2026 14:12:34  Enregistrement arrêté
