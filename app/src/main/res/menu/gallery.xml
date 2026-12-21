@@ -2,6 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_wifi"
+        android:title="@string/wifi_menu"
+        app:showAsAction="always|withText" />
+    <item
         android:id="@+id/action_trips"
         android:title="@string/trips_title"
         app:showAsAction="always|withText" />

@@ -35,7 +35,9 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
 - Compteur de trajets : distance du trajet en cours à l'écran, et un carnet (Clips › Trajets)
   avec date, durée, distance, vitesse moyenne et maximale de chaque trajet de plus de 200 m.
 
-Prévu ensuite : copie des clips sur l'ordinateur par Wi-Fi.
+- Copie par Wi-Fi (Clips › Copier par Wi-Fi) : le téléphone affiche une adresse à ouvrir dans le
+  navigateur de l'ordinateur, sur le même Wi-Fi, pour télécharger les clips et leurs traces GPS.
+  Le partage ne tourne que tant que cet écran est ouvert, et l'adresse contient une clé au hasard.
 
 ## Où sont les vidéos
 

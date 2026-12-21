@@ -58,6 +58,10 @@ class GalleryActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        if (item.itemId == R.id.action_wifi) {
+            startActivity(Intent(this, WifiShareActivity::class.java))
+            return true
+        }
         if (item.itemId == R.id.action_trips) {
             startActivity(Intent(this, TripsActivity::class.java))
             return true
