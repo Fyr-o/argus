@@ -1,12 +1,14 @@
 package io.github.fyro.argus
 
 import android.content.Intent
+import android.text.InputType
 import android.graphics.Typeface
 import android.os.Bundle
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.EditTextPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 
@@ -25,6 +27,7 @@ class SettingsActivity : AppCompatActivity() {
     class SettingsFragment : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences, rootKey)
+            setUpPcUpload()
             findPreference<Preference>(DashcamSettings.KEY_JOURNAL)?.setOnPreferenceClickListener {
                 showJournal()
                 true
@@ -53,6 +56,66 @@ class SettingsActivity : AppCompatActivity() {
                 if (AutoLaunch.canOpenFromBackground(requireContext())) R.string.pref_auto_launch_ok
                 else R.string.pref_auto_launch_missing,
             )
+        }
+
+        private fun setUpPcUpload() {
+            findPreference<Preference>(DashcamSettings.KEY_PC_UPLOAD)?.setOnPreferenceChangeListener { _, _ ->
+                view?.post {
+                    PcUploadWorker.schedule(requireContext())
+                    PcUploadWorker.enqueue(requireContext())
+                }
+                true
+            }
+            findPreference<EditTextPreference>(DashcamSettings.KEY_PC_ADDRESS)?.apply {
+                setOnBindEditTextListener { it.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI }
+                setSummaryProvider { pref ->
+                    val value = (pref as EditTextPreference).text
+                    SmbTarget.parse(value)?.display ?: getString(R.string.pref_pc_not_set)
+                }
+            }
+            findPreference<EditTextPreference>(DashcamSettings.KEY_PC_USER)?.setSummaryProvider { pref ->
+                (pref as EditTextPreference).text?.takeIf { it.isNotBlank() } ?: getString(R.string.pref_pc_not_set)
+            }
+            findPreference<EditTextPreference>(DashcamSettings.KEY_PC_PASSWORD)?.apply {
+                setOnBindEditTextListener {
+                    it.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                }
+                setSummaryProvider { pref ->
+                    getString(
+                        if ((pref as EditTextPreference).text.isNullOrEmpty()) R.string.pref_pc_not_set
+                        else R.string.pref_pc_password_set,
+                    )
+                }
+            }
+            findPreference<Preference>(DashcamSettings.KEY_PC_TEST)?.setOnPreferenceClickListener {
+                testPc()
+                true
+            }
+            refreshPcStatus()
+        }
+
+        private fun refreshPcStatus() {
+            val status = DashcamSettings(requireContext()).pcLastStatus
+            findPreference<Preference>(DashcamSettings.KEY_PC_TEST)?.summary =
+                status.ifEmpty { getString(R.string.pref_pc_test_summary) }
+        }
+
+        /** Test en direct, hors du fil de l'écran : le réseau peut prendre plusieurs secondes. */
+        private fun testPc() {
+            val ctx = requireContext().applicationContext
+            val dialog = AlertDialog.Builder(requireContext())
+                .setTitle(R.string.pref_pc_test)
+                .setMessage(R.string.pc_testing)
+                .setPositiveButton(R.string.journal_close, null)
+                .show()
+            Thread {
+                val error = PcUploader(ctx).test()
+                if (error == null) PcUploadWorker.enqueue(ctx)
+                activity?.runOnUiThread {
+                    if (dialog.isShowing) dialog.setMessage(error ?: getString(R.string.pc_test_ok))
+                    if (isAdded) refreshPcStatus()
+                }
+            }.start()
         }
 
         /** Les dernières lignes du journal, la plus récente en haut. */

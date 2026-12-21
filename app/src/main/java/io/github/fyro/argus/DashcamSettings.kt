@@ -49,6 +49,15 @@ class DashcamSettings(private val context: Context) {
         get() = prefs.getBoolean(KEY_RECORDING_WANTED, false)
         set(value) = prefs.edit().putBoolean(KEY_RECORDING_WANTED, value).apply()
 
+    // ---- Envoi vers le PC ----
+    val pcUpload: Boolean get() = prefs.getBoolean(KEY_PC_UPLOAD, false)
+    val pcAddress: String get() = prefs.getString(KEY_PC_ADDRESS, "") ?: ""
+    val pcUser: String get() = prefs.getString(KEY_PC_USER, "") ?: ""
+    val pcPassword: String get() = prefs.getString(KEY_PC_PASSWORD, "") ?: ""
+    var pcLastStatus: String
+        get() = prefs.getString(KEY_PC_STATUS, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_PC_STATUS, value).apply()
+
     val useSdCard: Boolean
         get() = prefs.getBoolean(KEY_USE_SD, true)
 
@@ -78,6 +87,12 @@ class DashcamSettings(private val context: Context) {
         const val KEY_AUTO_STOP_MINUTES = "auto_stop_minutes"
         const val KEY_RECORDING_WANTED = "recording_wanted"
         const val KEY_JOURNAL = "journal"
+        const val KEY_PC_UPLOAD = "pc_upload"
+        const val KEY_PC_ADDRESS = "pc_address"
+        const val KEY_PC_USER = "pc_user"
+        const val KEY_PC_PASSWORD = "pc_password"
+        const val KEY_PC_STATUS = "pc_status"
+        const val KEY_PC_TEST = "pc_test"
 
         /** Espace libre minimal à laisser sur le support, en plus du plafond de boucle. */
         const val MIN_FREE_BYTES = 500L * 1024 * 1024

@@ -105,6 +105,36 @@
     <string name="journal_share">Partager</string>
     <string name="journal_clear">Effacer</string>
     <string name="journal_close">Fermer</string>
+    <string name="pref_cat_pc">Envoi vers le PC</string>
+    <string name="pref_pc_upload">Envoyer les clips protégés au PC</string>
+    <string name="pref_pc_upload_summary">Dans un dossier partagé Windows, dès que le téléphone capte le Wi-Fi</string>
+    <string name="pref_pc_address">Dossier partagé</string>
+    <string name="pref_pc_address_hint">Comme dans l\'explorateur Windows, par exemple \\\\NOM-DU-PC\\Argus ou \\\\192.168.1.20\\Argus</string>
+    <string name="pref_pc_user">Utilisateur Windows</string>
+    <string name="pref_pc_user_hint">Le nom du compte Windows, ou l\'adresse e-mail d\'un compte Microsoft</string>
+    <string name="pref_pc_password">Mot de passe Windows</string>
+    <string name="pref_pc_password_set">Enregistré</string>
+    <string name="pref_pc_not_set">À renseigner</string>
+    <string name="pref_pc_test">Tester et envoyer maintenant</string>
+    <string name="pref_pc_test_summary">Vérifie l\'accès au dossier, puis envoie les clips en attente</string>
+    <string name="pc_testing">Connexion au PC…</string>
+    <string name="pc_test_ok">Connexion réussie : les clips protégés partent vers le PC.</string>
+    <string name="pc_channel">Envoi vers le PC</string>
+    <plurals name="pc_notif_sent">
+        <item quantity="one">%d clip envoyé au PC</item>
+        <item quantity="other">%d clips envoyés au PC</item>
+    </plurals>
+    <plurals name="pc_status_ok">
+        <item quantity="one">Dernier envoi le %1$s : %2$d fichier</item>
+        <item quantity="other">Dernier envoi le %1$s : %2$d fichiers</item>
+    </plurals>
+    <string name="pc_status_error">Échec le %1$s : %2$s</string>
+    <string name="pc_error_address">Adresse du dossier incomplète : écris-la comme \\\\NOM-DU-PC\\Argus.</string>
+    <string name="pc_error_login">Identifiant ou mot de passe refusé par le PC.</string>
+    <string name="pc_error_access">Accès refusé : donne le droit « Modifier » sur le dossier partagé.</string>
+    <string name="pc_error_share">Le PC répond, mais ce dossier partagé n\'existe pas.</string>
+    <string name="pc_error_unreachable">PC introuvable : vérifie qu\'il est allumé et sur le même Wi-Fi, ou essaie son adresse IP.</string>
+    <string name="pc_error_other">L\'envoi a échoué. Les détails sont dans le journal de bord.</string>
     <string name="msg_low_battery">Arrêt : batterie presque vide et téléphone débranché.</string>
 
     <string name="settings_title">Réglages</string>

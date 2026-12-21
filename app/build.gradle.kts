@@ -66,6 +66,9 @@ dependencies {
     implementation("androidx.preference:preference-ktx:1.2.1")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("org.nanohttpd:nanohttpd:2.3.1")
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    // Dossier partagé Windows (SMB 2 et 3).
+    implementation("eu.agno3.jcifs:jcifs-ng:2.1.10")
     implementation("com.google.android.material:material:1.12.0")
 
     testImplementation("junit:junit:4.13.2")

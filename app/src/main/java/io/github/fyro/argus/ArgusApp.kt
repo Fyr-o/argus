@@ -14,6 +14,11 @@ class ArgusApp : Application() {
             journal(this).write("Plantage de l'appli", error)
             previous?.uncaughtException(thread, error)
         }
+        try {
+            PcUploadWorker.schedule(this)
+        } catch (e: Exception) {
+            journal(this).write("Planification de l'envoi vers le PC", e)
+        }
     }
 
     companion object {

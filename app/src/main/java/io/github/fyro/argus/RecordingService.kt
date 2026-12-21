@@ -446,6 +446,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
         if (usable && file.exists()) {
             if (lockTracker.shouldLockFinalizedSegment()) {
                 storage?.lock(file)
+                PcUploadWorker.enqueue(this)
                 lastFinalized = null
                 refreshLockedCount()
             } else {
@@ -505,6 +506,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
 
     private fun finishStop() {
         saveTrip()
+        PcUploadWorker.enqueue(this)
         if (active) journal.write("Enregistrement arrêté")
         settings.recordingWanted = false
         handler.removeCallbacks(recoverNow)

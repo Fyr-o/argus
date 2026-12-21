@@ -72,6 +72,32 @@
             app:summary="@string/pref_shock_summary" />
     </PreferenceCategory>
 
+    <PreferenceCategory app:title="@string/pref_cat_pc">
+        <SwitchPreferenceCompat
+            app:key="pc_upload"
+            app:title="@string/pref_pc_upload"
+            app:summary="@string/pref_pc_upload_summary"
+            app:defaultValue="false" />
+        <EditTextPreference
+            app:key="pc_address"
+            app:dependency="pc_upload"
+            app:title="@string/pref_pc_address"
+            app:dialogMessage="@string/pref_pc_address_hint" />
+        <EditTextPreference
+            app:key="pc_user"
+            app:dependency="pc_upload"
+            app:title="@string/pref_pc_user"
+            app:dialogMessage="@string/pref_pc_user_hint" />
+        <EditTextPreference
+            app:key="pc_password"
+            app:dependency="pc_upload"
+            app:title="@string/pref_pc_password" />
+        <Preference
+            app:key="pc_test"
+            app:dependency="pc_upload"
+            app:title="@string/pref_pc_test" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/pref_cat_help">
         <Preference
             app:key="journal"
