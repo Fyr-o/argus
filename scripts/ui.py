@@ -54,12 +54,29 @@ def nmea(lat, lon, knots):
     return f"${body}*{cs:02X}"
 
 
-def drive(seconds, lat=48.8566, lon=2.3522, kmh=80):
-    """Simule un trajet vers le nord à vitesse constante, une position par seconde."""
+STATE = "/tmp/drive-lat"
+
+
+def drive(seconds, lon=2.3522, kmh=80):
+    """Simule un trajet vers le nord à vitesse constante, une position par seconde.
+
+    La position repart de là où le trajet précédent s'est arrêté. L'émulateur
+    lit le champ vitesse de $GPRMC comme des m/s (et non des nœuds comme la norme) :
+    on lui donne donc des m/s pour obtenir la bonne vitesse dans l'appli.
+    """
+    try:
+        lat = float(open(STATE).read())
+    except (OSError, ValueError):
+        lat = 48.8566
     step = kmh / 3.6 / 111_320.0
-    for i in range(seconds):
-        adb("emu", "geo", "nmea", nmea(lat + i * step, lon, kmh / 1.852), check=False)
+    for _ in range(seconds):
+        lat += step
+        r = subprocess.run(["adb", "emu", "geo", "nmea", nmea(lat, lon, kmh / 3.6)],
+                           capture_output=True, text=True)
+        if "OK" not in r.stdout:
+            print("geo nmea :", r.stdout.strip(), r.stderr.strip())
         time.sleep(1)
+    open(STATE, "w").write(str(lat))
 
 
 if __name__ == "__main__":

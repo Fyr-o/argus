@@ -84,7 +84,7 @@ class GalleryActivity : AppCompatActivity() {
         rows += Row.Header(getString(R.string.gallery_locked, locked.size))
         if (locked.isEmpty()) rows += Row.Empty(getString(R.string.gallery_locked_empty))
         rows += locked.map { Row.Clip(it) }
-        rows += Row.Header(getString(R.string.gallery_loop, loop.size, ClipInfo.sizeLabel(storage.loopBytes())))
+        rows += Row.Header(getString(R.string.gallery_loop, loop.size, ClipInfo.sizeLabel(loop.sumOf { it.file.length() })))
         if (loop.isEmpty()) rows += Row.Empty(getString(R.string.gallery_loop_empty))
         rows += loop.map { Row.Clip(it) }
         adapter.rows = rows
