@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="quality_labels">
+        <item>1080p (recommandé)</item>
+        <item>720p (moins de chaleur)</item>
+        <item>480p</item>
+    </string-array>
+    <string-array name="quality_values">
+        <item>FHD</item>
+        <item>HD</item>
+        <item>SD</item>
+    </string-array>
+
+    <string-array name="segment_labels">
+        <item>1 minute</item>
+        <item>2 minutes</item>
+        <item>3 minutes</item>
+    </string-array>
+    <string-array name="segment_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="max_loop_labels">
+        <item>2 Go (environ 30 min en 1080p)</item>
+        <item>4 Go (environ 1 h)</item>
+        <item>6 Go (environ 1 h 30)</item>
+        <item>8 Go (environ 2 h)</item>
+        <item>12 Go (environ 3 h)</item>
+        <item>16 Go (environ 4 h)</item>
+    </string-array>
+    <string-array name="max_loop_values">
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+        <item>12</item>
+        <item>16</item>
+    </string-array>
+
+    <string-array name="shock_labels">
+        <item>1,5 g (sensible)</item>
+        <item>2 g (normal)</item>
+        <item>2,5 g</item>
+        <item>3 g (choc fort seulement)</item>
+    </string-array>
+    <string-array name="shock_values">
+        <item>1.5</item>
+        <item>2.0</item>
+        <item>2.5</item>
+        <item>3.0</item>
+    </string-array>
+</resources>

@@ -1,2 +1,50 @@
-# dashcam-android
-Appli Android de dash cam pour ancien téléphone
+# Dash cam sur ancien téléphone
+
+Appli Android qui transforme un vieux téléphone en dash cam : enregistrement en boucle,
+protection des clips après un choc ou un appui sur un bouton, arrêt en cas de surchauffe.
+
+Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version minimale : Android 6 (API 23).
+
+## Ce que fait la version 0.1
+
+- Filme en segments de 1 à 3 minutes avec la caméra arrière, en 1080p par défaut.
+- Continue écran noir ou appli en arrière-plan (service au premier plan avec notification).
+- Efface les segments les plus anciens quand l'espace réservé est plein (6 Go par défaut),
+  et garde toujours 500 Mo libres.
+- Protège le segment précédent, le segment en cours et le suivant :
+  - après un choc détecté par l'accéléromètre (seuil réglable, 2 g par défaut) ;
+  - après un appui sur PROTÉGER, sur un bouton de volume ou sur « Protéger » dans la notification.
+- Range les clips protégés à part, jamais effacés par la boucle.
+- Écrit sur la carte microSD si elle est présente.
+- Coupe l'enregistrement si la batterie dépasse 55 °C, ou si elle tombe sous 10 % téléphone débranché.
+- Son coupé par défaut.
+
+Pas encore fait : incrustation date/vitesse/GPS, démarrage automatique au branchement,
+baisse de qualité automatique vers 45 °C, écran de relecture des clips.
+
+## Où sont les vidéos
+
+`Android/data/io.github.fyro.dashcam/files/Movies/` (sur la carte SD ou la mémoire interne) :
+
+- `boucle/` : la boucle, effacée au fur et à mesure ;
+- `proteges/` : les clips protégés.
+
+Branche le téléphone en USB sur un ordinateur pour les copier.
+
+## Installer l'APK
+
+1. Onglet **Actions** du dépôt, dernière exécution réussie de « Build APK », artefact `dashcam-debug-apk`.
+2. Copier l'APK sur le téléphone et l'ouvrir. Android demande d'autoriser les sources inconnues.
+
+## Fixer le téléphone
+
+L'appli est verrouillée en paysage, haut du téléphone à gauche (rotation dans le sens inverse
+des aiguilles d'une montre depuis la position portrait). Caméra arrière vers la route.
+
+## Compiler soi-même
+
+Android Studio, ou en ligne de commande avec un SDK Android installé :
+
+```
+./gradlew testDebugUnitTest assembleDebug
+```

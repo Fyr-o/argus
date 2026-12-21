@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dash cam</string>
+
+    <string name="btn_start">Démarrer</string>
+    <string name="btn_stop">Arrêter</string>
+    <string name="btn_lock">PROTÉGER</string>
+    <string name="btn_locking">PROTECTION…</string>
+    <string name="btn_blackout">Écran noir</string>
+    <string name="btn_settings">Réglages</string>
+    <string name="blackout_hint">Toucher pour rallumer</string>
+
+    <string name="status_idle">À l\'arrêt</string>
+    <string name="status_recording">Enregistrement · segment %1$02d:%2$02d</string>
+    <string name="status_locked">Clips protégés : %1$d</string>
+    <string name="status_temp">Batterie : %1$.0f °C</string>
+
+    <string name="lock_reason_manual">appui sur Protéger</string>
+    <string name="lock_reason_shock">choc de %1$.1f g</string>
+
+    <string name="channel_recording">Enregistrement</string>
+    <string name="notif_recording">Enregistrement en boucle</string>
+    <string name="notif_locking">Clip protégé (%1$s)</string>
+    <string name="notif_warm">Téléphone chaud : %1$.0f °C</string>
+    <string name="action_lock">Protéger</string>
+    <string name="action_stop">Arrêter</string>
+
+    <string name="msg_no_camera_permission">Autorise l\'accès à la caméra pour filmer.</string>
+    <string name="msg_camera_error">Caméra indisponible : %1$s</string>
+    <string name="msg_storage_full">Mémoire pleine : libère de la place ou supprime des clips protégés.</string>
+    <string name="msg_overheat">Arrêt : téléphone trop chaud (%1$.0f °C).</string>
+    <string name="msg_low_battery">Arrêt : batterie presque vide et téléphone débranché.</string>
+
+    <string name="settings_title">Réglages</string>
+    <string name="pref_cat_video">Vidéo</string>
+    <string name="pref_quality">Qualité</string>
+    <string name="pref_segment">Durée d\'un segment</string>
+    <string name="pref_audio">Enregistrer le son</string>
+    <string name="pref_audio_summary">Désactivé par défaut pour ne pas enregistrer les passagers</string>
+    <string name="pref_cat_storage">Stockage</string>
+    <string name="pref_max_loop">Espace réservé à la boucle</string>
+    <string name="pref_use_sd">Utiliser la carte microSD</string>
+    <string name="pref_use_sd_summary">Si une carte est présente. Pris en compte au prochain démarrage.</string>
+    <string name="pref_cat_shock">Détection de choc</string>
+    <string name="pref_shock">Seuil de déclenchement</string>
+    <string name="pref_shock_summary">Plus bas = plus sensible (les nids-de-poule peuvent déclencher)</string>
+</resources>
