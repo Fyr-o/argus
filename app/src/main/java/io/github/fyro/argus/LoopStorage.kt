@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import java.io.File
 import java.text.SimpleDateFormat
@@ -77,6 +77,22 @@ class LoopStorage(root: File) {
         val track = File(file.path.removeSuffix(".mp4") + ".gpx")
         if (track.exists()) track.renameTo(File(lockedDir, track.name))
         return target
+    }
+
+    /** Remet un clip protégé dans la boucle, où il finira effacé. */
+    fun unlock(file: File): File? {
+        if (!file.exists() || file.parentFile != lockedDir) return null
+        val target = File(loopDir, file.name)
+        if (!file.renameTo(target)) return null
+        val track = File(file.path.removeSuffix(".mp4") + ".gpx")
+        if (track.exists()) track.renameTo(File(loopDir, track.name))
+        return target
+    }
+
+    /** Efface un clip et sa trace GPS. */
+    fun delete(file: File): Boolean {
+        File(file.path.removeSuffix(".mp4") + ".gpx").delete()
+        return file.delete()
     }
 
     private fun listVideos(dir: File): List<File> =

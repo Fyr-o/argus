@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 /**
  * Décide quels segments protéger après un choc ou un appui sur « Protéger ».

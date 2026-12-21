@@ -1,6 +1,6 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
-import io.github.fyro.dashcam.PowerPolicy.Verdict
+import io.github.fyro.argus.PowerPolicy.Verdict
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

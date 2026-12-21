@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import kotlin.math.sqrt
 

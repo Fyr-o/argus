@@ -17,10 +17,30 @@
             app:defaultValue="2"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreferenceCompat
+            app:key="overlay"
+            app:title="@string/pref_overlay"
+            app:summary="@string/pref_overlay_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
             app:key="audio"
             app:title="@string/pref_audio"
             app:summary="@string/pref_audio_summary"
             app:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_auto">
+        <SwitchPreferenceCompat
+            app:key="auto_start"
+            app:title="@string/pref_auto_start"
+            app:summary="@string/pref_auto_start_summary"
+            app:defaultValue="true" />
+        <ListPreference
+            app:key="auto_stop_minutes"
+            app:title="@string/pref_auto_stop"
+            app:entries="@array/auto_stop_labels"
+            app:entryValues="@array/auto_stop_values"
+            app:defaultValue="3"
+            app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/pref_cat_storage">

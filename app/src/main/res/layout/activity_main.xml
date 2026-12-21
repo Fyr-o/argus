@@ -35,6 +35,22 @@
             android:textSize="16sp" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/gpsText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:background="#40000000"
+        android:fontFamily="monospace"
+        android:gravity="end"
+        android:padding="8dp"
+        android:shadowColor="#000000"
+        android:shadowRadius="4"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -46,6 +62,12 @@
 
         <Button
             android:id="@+id/btnRecord"
+            android:textAllCaps="false"
+            android:letterSpacing="0"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:maxLines="1"
+            android:textSize="16sp"
             android:backgroundTint="#424242"
             android:layout_width="0dp"
             android:layout_height="72dp"
@@ -67,6 +89,12 @@
 
         <Button
             android:id="@+id/btnBlackout"
+            android:textAllCaps="false"
+            android:letterSpacing="0"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:maxLines="1"
+            android:textSize="16sp"
             android:backgroundTint="#424242"
             android:layout_width="0dp"
             android:layout_height="72dp"
@@ -74,7 +102,28 @@
             android:text="@string/btn_blackout" />
 
         <Button
+            android:id="@+id/btnClips"
+            android:textAllCaps="false"
+            android:letterSpacing="0"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:maxLines="1"
+            android:textSize="16sp"
+            android:backgroundTint="#424242"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/btn_clips" />
+
+        <Button
             android:id="@+id/btnSettings"
+            android:textAllCaps="false"
+            android:letterSpacing="0"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:maxLines="1"
+            android:textSize="16sp"
             android:backgroundTint="#424242"
             android:layout_width="0dp"
             android:layout_height="72dp"

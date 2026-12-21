@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 /**
  * Règles de sécurité sur la chaleur et la batterie, tirées du cahier des charges :

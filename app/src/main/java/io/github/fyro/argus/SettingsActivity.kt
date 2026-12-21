@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity

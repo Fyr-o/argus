@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import android.Manifest
 import android.content.ComponentName
@@ -19,7 +19,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import io.github.fyro.dashcam.databinding.ActivityMainBinding
+import io.github.fyro.argus.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -59,6 +59,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean(OnboardingActivity.KEY_DONE, false)
+        ) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+            finish()
+            return
+        }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         settings = DashcamSettings(this)
@@ -68,6 +75,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnLock.setOnClickListener { lockNow() }
         binding.btnBlackout.setOnClickListener { setBlackout(true) }
         binding.blackout.setOnClickListener { setBlackout(false) }
+        binding.btnClips.setOnClickListener {
+            startActivity(Intent(this, GalleryActivity::class.java))
+        }
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -111,6 +121,8 @@ class MainActivity : AppCompatActivity() {
         }
         val needed = mutableListOf(Manifest.permission.CAMERA)
         if (settings.audioEnabled) needed += Manifest.permission.RECORD_AUDIO
+        needed += Manifest.permission.ACCESS_FINE_LOCATION
+        needed += Manifest.permission.ACCESS_COARSE_LOCATION
         if (Build.VERSION.SDK_INT >= 33) needed += Manifest.permission.POST_NOTIFICATIONS
         val missing = needed.filterNot { hasPermission(it) }
         if (missing.isEmpty()) startRecordingService() else permissionLauncher.launch(missing.toTypedArray())
@@ -145,6 +157,9 @@ class MainActivity : AppCompatActivity() {
         } else {
             lines += getString(R.string.status_idle)
         }
+        if (status.recording && status.tripDistanceM > 0) {
+            lines += getString(R.string.status_trip, Trip.distanceLabel(status.tripDistanceM))
+        }
         lines += getString(R.string.status_locked, status.lockedCount)
         status.batteryTempC?.let { lines += getString(R.string.status_temp, it) }
         status.message?.let { lines += it }
@@ -153,6 +168,12 @@ class MainActivity : AppCompatActivity() {
         binding.btnRecord.setText(if (status.recording) R.string.btn_stop else R.string.btn_start)
         binding.btnLock.isEnabled = status.recording
         binding.btnLock.setText(if (status.locking) R.string.btn_locking else R.string.btn_lock)
+        if (status.recording && settings.overlayEnabled) {
+            binding.gpsText.visibility = View.VISIBLE
+            binding.gpsText.text = OverlayText.lines(System.currentTimeMillis(), status.gps).joinToString("\n")
+        } else {
+            binding.gpsText.visibility = View.GONE
+        }
         binding.recDot.visibility = if (status.recording) View.VISIBLE else View.INVISIBLE
     }
 

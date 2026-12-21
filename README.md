@@ -1,50 +1,154 @@
-# Dash cam sur ancien téléphone
+# Argus
 
-Appli Android qui transforme un vieux téléphone en dash cam : enregistrement en boucle,
-protection des clips après un choc ou un appui sur un bouton, arrêt en cas de surchauffe.
+**La dash cam qui redonne vie à un vieux téléphone.**
 
-Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version minimale : Android 6 (API 23).
+Argus, c'est le géant aux cent yeux de la mythologie grecque, celui qui ne dormait jamais.
+Ici, c'est une appli Android qui transforme un vieux smartphone en caméra embarquée. Le téléphone reste
+fixé au pare-brise et branché sur l'allume-cigare. Il filme la route à chaque trajet, sans
+qu'on y touche, et garde les vidéos utiles en cas d'incident.
 
-## Ce que fait la version 0.1
+Elle est pensée pour du matériel ancien : testée pour un Samsung Galaxy J5 de 2016, elle
+fonctionne à partir d'Android 6.
 
-- Filme en segments de 1 à 3 minutes avec la caméra arrière, en 1080p par défaut.
-- Continue écran noir ou appli en arrière-plan (service au premier plan avec notification).
-- Efface les segments les plus anciens quand l'espace réservé est plein (6 Go par défaut),
-  et garde toujours 500 Mo libres.
-- Protège le segment précédent, le segment en cours et le suivant :
-  - après un choc détecté par l'accéléromètre (seuil réglable, 2 g par défaut) ;
-  - après un appui sur PROTÉGER, sur un bouton de volume ou sur « Protéger » dans la notification.
-- Range les clips protégés à part, jamais effacés par la boucle.
-- Écrit sur la carte microSD si elle est présente.
-- Coupe l'enregistrement si la batterie dépasse 55 °C, ou si elle tombe sous 10 % téléphone débranché.
-- Son coupé par défaut.
+## Ce qu'elle fait
 
-Pas encore fait : incrustation date/vitesse/GPS, démarrage automatique au branchement,
-baisse de qualité automatique vers 45 °C, écran de relecture des clips.
+| Fonction | En bref |
+|---|---|
+| Enregistrement en boucle | Segments de 1 à 3 minutes. Quand l'espace réservé est plein, le plus ancien est effacé. |
+| Protection des clips | Un choc détecté par l'accéléromètre, ou un appui sur PROTÉGER (ou un bouton de volume), met de côté le segment d'avant, celui en cours et le suivant. |
+| Incrustation | Date, heure, vitesse et position GPS écrites dans la vidéo, avec une trace GPS (`.gpx`) à côté de chaque segment. |
+| Démarrage automatique | L'enregistrement démarre quand on branche le téléphone et s'arrête quelques minutes après le débranchement. |
+| Chaleur et batterie | Passage en 720p vers 45 °C, arrêt à 55 °C, arrêt propre si la batterie se vide téléphone débranché. |
+| Écran noir | Filme écran éteint pour moins chauffer et ne pas distraire. |
+| Clips | Relire, partager, protéger ou libérer, voir sur une carte, supprimer. |
+| Trajets | Distance, durée, vitesse moyenne et maximale de chaque trajet. |
+| Copie par Wi-Fi | Télécharger les clips depuis le navigateur d'un ordinateur du même Wi-Fi, sans câble. |
 
-## Où sont les vidéos
+Les vidéos restent sur le téléphone : rien n'est envoyé sur Internet.
 
-`Android/data/io.github.fyro.dashcam/files/Movies/` (sur la carte SD ou la mémoire interne) :
+## Comment ça marche
 
-- `boucle/` : la boucle, effacée au fur et à mesure ;
-- `proteges/` : les clips protégés.
+### Un trajet, du branchement au débranchement
 
-Branche le téléphone en USB sur un ordinateur pour les copier.
+```mermaid
+flowchart LR
+    A([Contact mis<br/>téléphone branché]) --> B[Démarrage<br/>automatique]
+    B --> C[Enregistrement<br/>en boucle]
+    C -->|choc ou PROTÉGER| D[Clips protégés]
+    C -->|segment terminé| E[(Boucle)]
+    E -->|espace plein| F[Le plus ancien<br/>est effacé]
+    C --> G([Contact coupé<br/>téléphone débranché])
+    G -->|après 3 min| H[Arrêt propre<br/>trajet enregistré]
+```
 
-## Installer l'APK
+### La boucle et la protection
 
-1. Onglet **Actions** du dépôt, dernière exécution réussie de « Build APK », artefact `dashcam-debug-apk`.
-2. Copier l'APK sur le téléphone et l'ouvrir. Android demande d'autoriser les sources inconnues.
+Chaque segment dure une à trois minutes. Un choc protège trois segments : celui d'avant,
+celui en cours et le suivant, pour avoir ce qui s'est passé avant et après.
 
-## Fixer le téléphone
+```mermaid
+flowchart LR
+    S1[Segment 1] --> S2[Segment 2] --> S3["Segment 3<br/>💥 choc"] --> S4[Segment 4] --> S5[Segment 5]
+    S2 -. protégé .-> P[(Clips protégés<br/>jamais effacés)]
+    S3 -. protégé .-> P
+    S4 -. protégé .-> P
+    S1 -. boucle pleine .-> X[Effacé]
+```
 
-L'appli est verrouillée en paysage, haut du téléphone à gauche (rotation dans le sens inverse
-des aiguilles d'une montre depuis la position portrait). Caméra arrière vers la route.
+### Garder le téléphone en bon état
 
-## Compiler soi-même
+```mermaid
+flowchart TD
+    T{Température<br/>de la batterie} -->|moins de 40 °C| N[1080p]
+    T -->|45 °C et plus| R[720p au segment suivant]
+    R -->|redescend sous 40 °C| N
+    T -->|55 °C et plus| S[Arrêt et alerte]
+    B{Batterie,<br/>téléphone débranché} -->|10 % ou moins| S2[Arrêt propre]
+```
 
-Android Studio, ou en ligne de commande avec un SDK Android installé :
+### Où sont rangés les fichiers
+
+```mermaid
+flowchart TD
+    M["Android/data/io.github.fyro.argus/files/Movies<br/>(carte microSD si présente)"] --> L[boucle/]
+    M --> P[proteges/]
+    L --> L1["DC_20261221_120742.mp4<br/>DC_20261221_120742.gpx"]
+    P --> P1["DC_20261221_114502.mp4<br/>DC_20261221_114502.gpx"]
+```
+
+### Organisation du code
+
+```mermaid
+flowchart TD
+    subgraph ecrans [Écrans]
+        MA[MainActivity<br/>aperçu, PROTÉGER, écran noir]
+        ON[OnboardingActivity<br/>premier lancement]
+        GA[GalleryActivity<br/>clips]
+        TA[TripsActivity<br/>trajets]
+        WA[WifiShareActivity<br/>copie Wi-Fi]
+        SA[SettingsActivity<br/>réglages]
+    end
+    subgraph service [Service au premier plan]
+        RS[RecordingService<br/>caméra, segments]
+        VO[VideoOverlay<br/>incrustation]
+        LT[LocationTracker<br/>GPS]
+        SD[ShockDetector<br/>accéléromètre]
+        TG[ThermalGovernor<br/>chaleur]
+    end
+    AS[AutoStartReceiver<br/>branchement, redémarrage] --> RS
+    MA <-->|aperçu, état| RS
+    RS --> VO
+    RS --> LT
+    RS --> SD
+    RS --> TG
+    RS --> LS[LoopStorage<br/>boucle, protection]
+    RS --> GW[GpxWriter<br/>traces GPS]
+    RS --> TL[TripLog<br/>carnet de trajets]
+    GA --> LS
+    WA --> SS[ShareServer<br/>serveur web local]
+    SS --> LS
+```
+
+## Installer
+
+1. Télécharger l'APK : onglet **Actions**, dernière exécution réussie de « Build APK », artefact
+   `argus-debug-apk`.
+2. Le copier sur le téléphone et l'ouvrir. Android demande d'autoriser l'installation
+   d'applis de sources inconnues.
+3. Au premier lancement, un écran guide les trois étapes : autoriser la caméra et la position,
+   fixer le téléphone, le brancher.
+
+## Installer le téléphone dans la voiture
+
+- En paysage, le haut du téléphone à gauche, la caméra arrière vers la route.
+- Derrière le rétroviseur, sans réduire le champ de vision du conducteur.
+- Coque retirée pour mieux évacuer la chaleur.
+- Chargeur allume-cigare d'au moins 2 A.
+- Ne pas laisser le téléphone au pare-brise voiture garée en plein soleil.
+
+## Bon à savoir
+
+- Le démarrage au branchement marche appli fermée sur Android 6 et 7. Android 8 et plus
+  bloquent ce démarrage quand l'appli est fermée.
+- Si un téléphone ne supporte pas l'incrustation, l'appli filme quand même, sans le texte.
+- La copie Wi-Fi ne tourne que tant que son écran est ouvert, et l'adresse contient une clé
+  tirée au hasard à chaque fois.
+- Filmer la route pour son usage personnel est toléré en France. La diffusion des images
+  est encadrée : floutez visages et plaques avant de publier une vidéo.
+
+## Développer
+
+Kotlin, CameraX 1.4, Android 6 minimum (API 23).
 
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Chaque pull request est compilée par GitHub Actions, avec les tests unitaires et un test de
+bout en bout sur un téléphone virtuel Android 7.1 (caméra émulée, faux trajet GPS). Les
+captures de ce test sont publiées sur la branche `resultats-tests`.
+
+## Licence
+
+[MIT](LICENSE) : libre de réutiliser, modifier et redistribuer le code, en gardant la mention
+de licence. Fourni sans garantie : une vidéo de l'appli n'a pas de valeur de preuve assurée.

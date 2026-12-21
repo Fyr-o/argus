@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,6 +13,8 @@ data class DashcamStatus(
     val lastLockReason: String? = null,
     val batteryTempC: Float? = null,
     val storagePath: String? = null,
+    val gps: GpsFix? = null,
+    val tripDistanceM: Double = 0.0,
     val message: String? = null,
 )
 

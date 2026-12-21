@@ -1,4 +1,4 @@
-package io.github.fyro.dashcam
+package io.github.fyro.argus
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
