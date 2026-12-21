@@ -26,7 +26,7 @@ class DashcamSettings(private val context: Context) {
         }
 
     val audioEnabled: Boolean
-        get() = prefs.getBoolean(KEY_AUDIO, false)
+        get() = prefs.getBoolean(KEY_AUDIO, true)
 
     val shockThresholdG: Float
         get() = prefs.getString(KEY_SHOCK_G, "2.0")?.toFloatOrNull() ?: 2.0f

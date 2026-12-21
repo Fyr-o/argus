@@ -91,7 +91,7 @@
     <string name="pref_overlay">Incruster date, vitesse et position</string>
     <string name="pref_overlay_summary">Écrites dans la vidéo, en haut à droite</string>
     <string name="pref_audio">Enregistrer le son</string>
-    <string name="pref_audio_summary">Désactivé par défaut pour ne pas enregistrer les passagers</string>
+    <string name="pref_audio_summary">Micro de la vidéo. Pense à prévenir tes passagers</string>
     <string name="pref_cat_auto">Automatique</string>
     <string name="pref_auto_start">Démarrer en branchant le téléphone</string>
     <string name="pref_auto_start_summary">Et au redémarrage du téléphone s\'il est branché</string>

@@ -25,7 +25,7 @@
             app:key="audio"
             app:title="@string/pref_audio"
             app:summary="@string/pref_audio_summary"
-            app:defaultValue="false" />
+            app:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/pref_cat_auto">
