@@ -39,6 +39,12 @@
         </activity>
 
         <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Dashcam.Fullscreen" />
+
+        <activity
             android:name=".GalleryActivity"
             android:exported="false"
             android:label="@string/gallery_title"

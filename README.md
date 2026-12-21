@@ -29,7 +29,10 @@ Cible de départ : Samsung Galaxy J5 2016 (Android 6.0.1 ou 7.1.1). Version mini
   Toucher un clip le lit ; boutons Protéger / Libérer, Partager, Carte (ouvre la position
   du début du clip) et Supprimer.
 
-Pas encore fait : baisse de qualité automatique vers 45 °C, premier lancement guidé.
+- Passe en 720p au segment suivant si la batterie atteint 45 °C, et revient en 1080p sous 40 °C.
+- Au premier lancement, un écran guide : autorisations, fixation du téléphone, branchement.
+
+Prévu ensuite : compteur de trajets, copie des clips sur l'ordinateur par Wi-Fi.
 
 ## Où sont les vidéos
 

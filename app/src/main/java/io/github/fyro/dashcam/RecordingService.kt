@@ -70,6 +70,8 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private var stopping = false
     private var lastFinalized: File? = null
     private val lockTracker = LockTracker()
+    private val thermal = ThermalGovernor()
+    private var rebindPending = false
     private val shockDetector = ShockDetector(thresholdG = 2.0f)
 
     private var locationTracker: LocationTracker? = null
@@ -139,6 +141,8 @@ class RecordingService : LifecycleService(), SensorEventListener {
         shockDetector.thresholdG = settings.shockThresholdG
         shockDetector.reset()
         lockTracker.reset()
+        thermal.reset()
+        rebindPending = false
         startMonitoring()
         DashcamState.update {
             it.copy(
@@ -173,7 +177,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
         val recorder = Recorder.Builder()
             .setQualitySelector(
                 QualitySelector.from(
-                    settings.quality,
+                    effectiveQuality(),
                     FallbackStrategy.lowerQualityOrHigherThan(androidx.camera.video.Quality.SD),
                 ),
             )
@@ -205,6 +209,16 @@ class RecordingService : LifecycleService(), SensorEventListener {
         }
         provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
         videoCapture = capture
+    }
+
+    /** Qualité choisie, ou 720p au plus si le téléphone chauffe. */
+    private fun effectiveQuality(): androidx.camera.video.Quality {
+        val chosen = settings.quality
+        return if (thermal.reduced && chosen == androidx.camera.video.Quality.FHD) {
+            androidx.camera.video.Quality.HD
+        } else {
+            chosen
+        }
     }
 
     /** L'effet a planté en cours de route : on relance la caméra sans incrustation. */
@@ -282,7 +296,11 @@ class RecordingService : LifecycleService(), SensorEventListener {
         if (!stopping && error != VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
             if (restartWithoutOverlay) {
                 restartWithoutOverlay = false
+                rebindPending = false
                 bindCamera(withOverlay = false)
+            } else if (rebindPending) {
+                rebindPending = false
+                bindCamera(withOverlay = settings.overlayEnabled)
             }
             startSegment()
         } else {
@@ -459,6 +477,15 @@ class RecordingService : LifecycleService(), SensorEventListener {
             val percent = if (level >= 0 && scale > 0) level * 100 / scale else null
             val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
             DashcamState.update { it.copy(batteryTempC = tempC) }
+            if (thermal.onTemperature(tempC) && settings.quality == androidx.camera.video.Quality.FHD) {
+                // Changement de qualité au prochain segment, pour ne pas couper le clip en cours.
+                rebindPending = true
+                val text = getString(
+                    if (thermal.reduced) R.string.notif_quality_reduced else R.string.notif_quality_restored,
+                )
+                DashcamState.update { it.copy(message = text) }
+                updateNotification(text)
+            }
 
             when (PowerPolicy.evaluate(tempC, percent, plugged)) {
                 PowerPolicy.Verdict.STOP_OVERHEAT -> {

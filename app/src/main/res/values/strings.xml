@@ -10,6 +10,21 @@
     <string name="btn_settings">Réglages</string>
     <string name="btn_clips">Clips</string>
 
+    <string name="onboarding_title">Bienvenue dans Dash cam</string>
+    <string name="onboarding_intro">Trois étapes, une seule fois. Ensuite le téléphone filme tout seul à chaque trajet.</string>
+    <string name="onboarding_step1_title">1. Autoriser</string>
+    <string name="onboarding_step1_text">La caméra pour filmer, la position pour la vitesse et le trajet. Les vidéos restent sur le téléphone.</string>
+    <string name="onboarding_permission_state">Caméra : %1$s\nPosition : %2$s</string>
+    <string name="onboarding_ok">OK</string>
+    <string name="onboarding_missing">à autoriser</string>
+    <string name="onboarding_permissions">Autoriser</string>
+    <string name="onboarding_permissions_done">Tout est autorisé</string>
+    <string name="onboarding_step2_title">2. Fixer le téléphone</string>
+    <string name="onboarding_step2_text">En paysage, le haut du téléphone à gauche, la caméra vers la route. Derrière le rétroviseur, sans gêner la vue. Retire la coque pour qu\'il chauffe moins.</string>
+    <string name="onboarding_step3_title">3. Brancher</string>
+    <string name="onboarding_step3_text">Sur l\'allume-cigare : l\'enregistrement démarre tout seul, et s\'arrête quelques minutes après avoir coupé le contact. En cas de choc, le clip est gardé.</string>
+    <string name="onboarding_done">C\'EST PARTI</string>
+
     <string name="gallery_title">Clips</string>
     <string name="gallery_locked">Protégés (%1$d)</string>
     <string name="gallery_locked_empty">Aucun clip protégé. Un choc ou le bouton PROTÉGER en ajoute ici.</string>
@@ -42,6 +57,8 @@
     <string name="notif_recording">Enregistrement en boucle</string>
     <string name="notif_locking">Clip protégé (%1$s)</string>
     <string name="notif_warm">Téléphone chaud : %1$.0f °C</string>
+    <string name="notif_quality_reduced">Téléphone chaud : passage en 720p au prochain segment</string>
+    <string name="notif_quality_restored">Téléphone refroidi : retour en 1080p au prochain segment</string>
     <string name="action_lock">Protéger</string>
     <string name="action_stop">Arrêter</string>
 

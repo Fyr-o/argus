@@ -59,6 +59,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean(OnboardingActivity.KEY_DONE, false)
+        ) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+            finish()
+            return
+        }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         settings = DashcamSettings(this)
