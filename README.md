@@ -66,10 +66,10 @@ touche, et met de côté les vidéos utiles en cas d'incident.
 
 ## 📥 Installation
 
-1. **Télécharger l'APK** : onglet [Actions](https://github.com/Fyr-o/argus-dashcam/actions/workflows/build.yml),
-   dernière exécution réussie sur `main`, artefact `argus-debug-apk`.
-2. **L'installer** : copier le fichier sur le téléphone et l'ouvrir. Android demande d'autoriser
-   les applis de sources inconnues.
+1. **Télécharger l'APK** : page [Releases](https://github.com/Fyr-o/argus-dashcam/releases/latest),
+   fichier `Argus-x.y.z.apk`, directement depuis le téléphone.
+2. **L'installer** : ouvrir le fichier. Android demande d'autoriser l'installation depuis
+   cette source. Les mises à jour s'installent par-dessus, sans perdre vidéos ni réglages.
 3. **Suivre le premier lancement** : autoriser la caméra et la position, fixer le téléphone, le brancher.
 
 ### Dans la voiture

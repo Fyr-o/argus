@@ -12,13 +12,28 @@ android {
         // Galaxy J5 2016 : Android 6.0.1 d'origine, 7.1.1 après mise à jour.
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // Fournis par le workflow « Publier une version » à partir du tag (v1.2.0).
+        versionCode = System.getenv("ARGUS_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("ARGUS_VERSION_NAME") ?: "0.1.0"
+    }
+
+    // La clé de signature n'est jamais dans le dépôt : le workflow la reçoit des secrets GitHub.
+    val keystore = System.getenv("ARGUS_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = keystore
+                storePassword = System.getenv("ARGUS_KEYSTORE_PASSWORD")
+                keyAlias = "argus"
+                keyPassword = System.getenv("ARGUS_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
