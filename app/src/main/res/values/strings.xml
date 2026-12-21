@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dash cam</string>
+    <string name="app_name">Argus</string>
 
     <string name="btn_start">Démarrer</string>
     <string name="btn_stop">Arrêter</string>
@@ -8,10 +8,59 @@
     <string name="btn_locking">PROTECTION…</string>
     <string name="btn_blackout">Écran noir</string>
     <string name="btn_settings">Réglages</string>
+    <string name="btn_clips">Clips</string>
+
+    <string name="onboarding_title">Bienvenue dans Argus</string>
+    <string name="onboarding_intro">Trois étapes, une seule fois. Ensuite le téléphone filme tout seul à chaque trajet.</string>
+    <string name="onboarding_step1_title">1. Autoriser</string>
+    <string name="onboarding_step1_text">La caméra pour filmer, la position pour la vitesse et le trajet. Les vidéos restent sur le téléphone.</string>
+    <string name="onboarding_permission_state">Caméra : %1$s\nPosition : %2$s</string>
+    <string name="onboarding_ok">OK</string>
+    <string name="onboarding_missing">à autoriser</string>
+    <string name="onboarding_permissions">Autoriser</string>
+    <string name="onboarding_permissions_done">Tout est autorisé</string>
+    <string name="onboarding_step2_title">2. Fixer le téléphone</string>
+    <string name="onboarding_step2_text">En paysage, le haut du téléphone à gauche, la caméra vers la route. Derrière le rétroviseur, sans gêner la vue. Retire la coque pour qu\'il chauffe moins.</string>
+    <string name="onboarding_step3_title">3. Brancher</string>
+    <string name="onboarding_step3_text">Sur l\'allume-cigare : l\'enregistrement démarre tout seul, et s\'arrête quelques minutes après avoir coupé le contact. En cas de choc, le clip est gardé.</string>
+    <string name="onboarding_done">C\'EST PARTI</string>
+
+    <string name="wifi_menu">Copier par Wi-Fi</string>
+    <string name="wifi_title">Copier sur l\'ordinateur</string>
+    <string name="wifi_intro">Sur l\'ordinateur, connecté au même Wi-Fi, ouvre cette adresse dans le navigateur :</string>
+    <string name="wifi_hint">Laisse cet écran ouvert pendant la copie. Le partage s\'arrête dès que tu quittes cet écran.</string>
+    <string name="wifi_not_connected">Pas de Wi-Fi</string>
+    <string name="wifi_not_connected_hint">Connecte le téléphone au même Wi-Fi que l\'ordinateur (celui de la maison), puis reviens ici.</string>
+    <string name="wifi_error">Partage impossible</string>
+    <string name="trips_title">Trajets</string>
+    <string name="trips_line">%1$s en %2$s · moyenne %3$d km/h · max %4$d km/h</string>
+    <string name="trips_empty">Aucun trajet pour l\'instant. Ils s\'ajoutent tout seuls à la fin de chaque enregistrement de plus de 200 m.</string>
+    <string name="trips_clear">Effacer</string>
+    <string name="trips_clear_title">Effacer tout le carnet de trajets ?</string>
+
+    <string name="gallery_title">Clips</string>
+    <string name="gallery_locked">Protégés (%1$d)</string>
+    <string name="gallery_locked_empty">Aucun clip protégé. Un choc ou le bouton PROTÉGER en ajoute ici.</string>
+    <string name="gallery_loop">Boucle (%1$d segments, %2$s) : effacés au fur et à mesure</string>
+    <string name="gallery_loop_empty">Aucun segment pour l\'instant.</string>
+    <string name="gallery_path">Dossier : %1$s</string>
+    <string name="gallery_badge_locked">PROTÉGÉ</string>
+    <string name="gallery_play">Lire le clip</string>
+    <string name="gallery_lock">Protéger</string>
+    <string name="gallery_unlock">Libérer</string>
+    <string name="gallery_share">Partager</string>
+    <string name="gallery_map">Carte</string>
+    <string name="gallery_delete">Supprimer</string>
+    <string name="gallery_delete_title">Supprimer ce clip ?</string>
+    <string name="gallery_delete_message">Le clip du %1$s sera effacé définitivement.</string>
+    <string name="gallery_no_gps">Pas de position GPS pour ce clip.</string>
+    <string name="gallery_no_app">Aucune appli ne peut ouvrir ça sur ce téléphone.</string>
+    <string name="gallery_action_failed">Impossible : le fichier a peut-être déjà bougé.</string>
     <string name="blackout_hint">Toucher pour rallumer</string>
 
     <string name="status_idle">À l\'arrêt</string>
     <string name="status_recording">Enregistrement · segment %1$02d:%2$02d</string>
+    <string name="status_trip">Trajet : %1$s</string>
     <string name="status_locked">Clips protégés : %1$d</string>
     <string name="status_temp">Batterie : %1$.0f °C</string>
 
@@ -22,6 +71,8 @@
     <string name="notif_recording">Enregistrement en boucle</string>
     <string name="notif_locking">Clip protégé (%1$s)</string>
     <string name="notif_warm">Téléphone chaud : %1$.0f °C</string>
+    <string name="notif_quality_reduced">Téléphone chaud : passage en 720p au prochain segment</string>
+    <string name="notif_quality_restored">Téléphone refroidi : retour en 1080p au prochain segment</string>
     <string name="action_lock">Protéger</string>
     <string name="action_stop">Arrêter</string>
 
@@ -52,6 +103,10 @@
     <string name="pref_cat_shock">Détection de choc</string>
     <string name="pref_shock">Seuil de déclenchement</string>
     <string name="pref_shock_summary">Plus bas = plus sensible (les nids-de-poule peuvent déclencher)</string>
+    <plurals name="trips_summary">
+        <item quantity="one">%1$d trajet · %2$s · %3$s au volant</item>
+        <item quantity="other">%1$d trajets · %2$s · %3$s au volant</item>
+    </plurals>
     <plurals name="notif_auto_stop">
         <item quantity="one">Débranché : arrêt dans %1$d minute</item>
         <item quantity="other">Débranché : arrêt dans %1$d minutes</item>
