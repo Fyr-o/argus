@@ -34,6 +34,10 @@
             app:title="@string/pref_auto_start"
             app:summary="@string/pref_auto_start_summary"
             app:defaultValue="true" />
+        <Preference
+            app:key="auto_launch_permission"
+            app:dependency="auto_start"
+            app:title="@string/pref_auto_launch" />
         <ListPreference
             app:key="auto_stop_minutes"
             app:title="@string/pref_auto_stop"

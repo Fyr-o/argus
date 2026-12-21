@@ -14,6 +14,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -87,6 +88,68 @@ class MainActivity : AppCompatActivity() {
                 DashcamState.status.collect { render(it) }
             }
         }
+
+        AutoLaunch.schedule(this)
+        if (!handleAutoStart(intent)) offerAutoLaunchPermission()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleAutoStart(intent)
+    }
+
+    /**
+     * Ouvert tout seul au branchement (Android 8 et plus) : on s'affiche même
+     * téléphone verrouillé et on lance l'enregistrement.
+     */
+    private fun handleAutoStart(intent: Intent?): Boolean {
+        if (intent?.action != ACTION_AUTO_START) return false
+        intent.action = null
+        AutoLaunch.clearNotification(this)
+        if (Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
+            )
+        }
+        // La caméra ne peut démarrer qu'une fois l'écran réellement visible (Android 14).
+        autoStartPending = true
+        return true
+    }
+
+    private var autoStartPending = false
+
+    override fun onResume() {
+        super.onResume()
+        if (autoStartPending) {
+            autoStartPending = false
+            binding.root.post {
+                if (!DashcamState.status.value.recording) toggleRecording()
+            }
+        }
+    }
+
+    /**
+     * Android 8 et plus : une seule fois, on explique pourquoi Argus a besoin
+     * de « s'afficher par-dessus les autres applis » pour démarrer au branchement.
+     */
+    private fun offerAutoLaunchPermission() {
+        if (!AutoLaunch.needed || !settings.autoStart || AutoLaunch.canOpenFromBackground(this)) return
+        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+        if (prefs.getBoolean(KEY_AUTO_LAUNCH_ASKED, false)) return
+        prefs.edit().putBoolean(KEY_AUTO_LAUNCH_ASKED, true).apply()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.auto_launch_dialog_title)
+            .setMessage(R.string.auto_launch_dialog_text)
+            .setPositiveButton(R.string.auto_launch_dialog_allow) { _, _ ->
+                startActivity(AutoLaunch.permissionIntent(this))
+            }
+            .setNegativeButton(R.string.auto_launch_dialog_later, null)
+            .show()
     }
 
     override fun onStart() {
@@ -179,4 +242,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun hasPermission(permission: String) =
         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
+    companion object {
+        const val ACTION_AUTO_START = "io.github.fyro.argus.AUTO_START"
+        private const val KEY_AUTO_LAUNCH_ASKED = "auto_launch_asked"
+    }
 }

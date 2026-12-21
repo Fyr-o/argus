@@ -29,6 +29,30 @@ class SettingsActivity : AppCompatActivity() {
                 showJournal()
                 true
             }
+            findPreference<Preference>(DashcamSettings.KEY_AUTO_START)?.setOnPreferenceChangeListener { _, value ->
+                if (value == true) {
+                    // La valeur est enregistrée juste après ce rappel.
+                    view?.post { AutoLaunch.schedule(requireContext()) }
+                } else {
+                    AutoLaunch.cancel(requireContext())
+                }
+                true
+            }
+            findPreference<Preference>(KEY_AUTO_LAUNCH_PERMISSION)?.apply {
+                isVisible = AutoLaunch.needed
+                setOnPreferenceClickListener {
+                    startActivity(AutoLaunch.permissionIntent(requireContext()))
+                    true
+                }
+            }
+        }
+
+        override fun onResume() {
+            super.onResume()
+            findPreference<Preference>(KEY_AUTO_LAUNCH_PERMISSION)?.takeIf { AutoLaunch.needed }?.setSummary(
+                if (AutoLaunch.canOpenFromBackground(requireContext())) R.string.pref_auto_launch_ok
+                else R.string.pref_auto_launch_missing,
+            )
         }
 
         /** Les dernières lignes du journal, la plus récente en haut. */
@@ -63,5 +87,6 @@ class SettingsActivity : AppCompatActivity() {
 
     companion object {
         private const val JOURNAL_LINES = 300
+        private const val KEY_AUTO_LAUNCH_PERMISSION = "auto_launch_permission"
     }
 }

@@ -82,6 +82,16 @@
     <string name="msg_overheat">Arrêt : téléphone trop chaud (%1$.0f °C).</string>
     <string name="msg_overlay_failed">Incrustation désactivée : ce téléphone ne la supporte pas. L\'enregistrement continue.</string>
     <string name="msg_gps_off">GPS désactivé : active la localisation pour la vitesse et la position.</string>
+    <string name="channel_auto_start">Démarrage au branchement</string>
+    <string name="auto_start_notif_title">Téléphone branché</string>
+    <string name="auto_start_notif_text">Touche pour lancer l\'enregistrement.</string>
+    <string name="auto_launch_dialog_title">Démarrer seul au branchement</string>
+    <string name="auto_launch_dialog_text">Sur ce téléphone, Android ne laisse une appli s\'ouvrir toute seule que si elle a le droit de « s\'afficher par-dessus les autres applis ».\n\nAutorise Argus et il se mettra à filmer dès que tu branches le téléphone dans la voiture. Sinon, une notification te proposera de toucher pour filmer.</string>
+    <string name="auto_launch_dialog_allow">Autoriser</string>
+    <string name="auto_launch_dialog_later">Plus tard</string>
+    <string name="pref_auto_launch">Autorisation de démarrage seul</string>
+    <string name="pref_auto_launch_ok">Autorisé : Argus s\'ouvre et filme dès le branchement</string>
+    <string name="pref_auto_launch_missing">À autoriser : touche ici, puis active « Afficher par-dessus les autres applis »</string>
     <string name="msg_camera_recovered">Caméra relancée, l\'enregistrement continue.</string>
     <string name="msg_camera_gave_up">Arrêt : la caméra ne répond plus. Redémarre le téléphone.</string>
     <plurals name="msg_camera_retry">

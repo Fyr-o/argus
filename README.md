@@ -86,9 +86,10 @@ touche, et met de côté les vidéos utiles en cas d'incident.
 | Android | Enregistrement, choc, GPS, clips | Démarrage au branchement |
 |---|---|---|
 | 6 et 7 | ✅ | ✅ même appli fermée |
-| 8 et plus | ✅ | ❌ ouvrir Argus et appuyer sur Démarrer |
+| 8 et plus | ✅ | ✅ après avoir autorisé « Afficher par-dessus les autres applis » (proposé au premier lancement) |
 
-L'arrêt automatique au débranchement fonctionne sur toutes les versions. Si un téléphone ne
+Sans cette autorisation, une notification « Téléphone branché, touche pour filmer » s'affiche
+au branchement. L'arrêt automatique au débranchement fonctionne sur toutes les versions. Si un téléphone ne
 supporte pas l'incrustation, Argus filme quand même, sans le texte.
 
 ## ⚙️ Comment ça marche

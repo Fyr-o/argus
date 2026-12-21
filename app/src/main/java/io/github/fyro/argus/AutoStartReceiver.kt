@@ -14,14 +14,19 @@ import androidx.core.content.ContextCompat
  * Lance l'enregistrement quand le téléphone est branché (allume-cigare = contact mis),
  * ou au redémarrage du téléphone s'il est déjà branché.
  *
- * Android 8 et plus ne livrent plus « branché » aux applis fermées ; sur le J5
- * (Android 6 ou 7) cela fonctionne appli fermée.
+ * Android 8 et plus ne livrent plus « branché » aux applis fermées : là, c'est
+ * [AutoLaunch] qui prend le relais, et ce récepteur ne fait que replanifier sa
+ * tâche au redémarrage. Sur le J5 (Android 6 ou 7), tout passe par ici.
  */
 class AutoStartReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val settings = DashcamSettings(context)
         if (!settings.autoStart) return
+        if (AutoLaunch.needed) {
+            AutoLaunch.schedule(context)
+            return
+        }
         if (DashcamState.status.value.recording) return
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)
             != PackageManager.PERMISSION_GRANTED
