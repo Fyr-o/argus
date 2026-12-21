@@ -61,6 +61,7 @@ touche, et met de côté les vidéos utiles en cas d'incident.
 | 🌑 | **Écran noir** | Filme écran éteint pour moins chauffer et ne pas distraire. |
 | 🎞️ | **Clips** | Relire, partager, protéger ou libérer, voir sur une carte, supprimer. |
 | 🧭 | **Trajets** | Distance, durée, vitesses moyenne et maximale de chaque trajet. |
+| 🖥️ | **Envoi vers le PC** | Les clips protégés partent tout seuls dans un dossier partagé Windows dès que le téléphone capte le Wi-Fi de la maison. [Mode d'emploi](docs/envoi-pc.md) |
 | 📶 | **Copie par Wi-Fi** | Télécharger les clips depuis le navigateur d'un ordinateur du même Wi-Fi. |
 | 🛟 | **Relance automatique** | Si la caméra plante ou si Android ferme l'appli en route, l'enregistrement repart tout seul. Un journal de bord garde la trace de chaque incident. |
 | 💾 | **Carte microSD** | Les vidéos vont sur la carte si elle est présente. |
