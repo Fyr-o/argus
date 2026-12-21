@@ -51,4 +51,17 @@
         <item>2.5</item>
         <item>3.0</item>
     </string-array>
+
+    <string-array name="auto_stop_labels">
+        <item>Après 1 minute</item>
+        <item>Après 3 minutes</item>
+        <item>Après 5 minutes</item>
+        <item>Jamais</item>
+    </string-array>
+    <string-array name="auto_stop_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>0</item>
+    </string-array>
 </resources>
