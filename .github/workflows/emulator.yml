@@ -134,7 +134,12 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
           for i in 1 2 3 4 5; do
-            rm -rf ./* && git fetch -q --depth 1 origin resultats-tests && git checkout -q -f -B resultats-tests FETCH_HEAD
+            rm -rf ./*
+            if git fetch -q --depth 1 origin resultats-tests; then
+              git checkout -q -f -B resultats-tests FETCH_HEAD
+            else
+              git checkout -q --orphan resultats-tests 2>/dev/null || true
+            fi
             mkdir -p "$RUN"
             (cd ../test-output-android14 && find . -type f ! -name 'logcat-complet.txt' -exec cp --parents {} "../pub/$RUN/" \;)
             git add -A
