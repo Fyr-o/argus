@@ -37,8 +37,8 @@ class TripsActivity : AppCompatActivity() {
         val trips = log(this).all().reversed()
         val totalM = trips.sumOf { it.distanceM }
         val totalMs = trips.sumOf { it.durationMillis }
-        binding.summary.text = getString(
-            R.string.trips_summary, trips.size, Trip.distanceLabel(totalM), Trip.durationLabel(totalMs),
+        binding.summary.text = resources.getQuantityString(
+            R.plurals.trips_summary, trips.size, trips.size, Trip.distanceLabel(totalM), Trip.durationLabel(totalMs),
         )
         binding.empty.visibility = if (trips.isEmpty()) View.VISIBLE else View.GONE
         binding.btnClear.isEnabled = trips.isNotEmpty()
