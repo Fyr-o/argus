@@ -144,3 +144,8 @@ Kotlin, CameraX 1.4, Android 6 minimum (API 23).
 Chaque pull request est compilée par GitHub Actions, avec les tests unitaires et un test de
 bout en bout sur un téléphone virtuel Android 7.1 (caméra émulée, faux trajet GPS). Les
 captures de ce test sont publiées sur la branche `resultats-tests`.
+
+## Licence
+
+[MIT](LICENSE) : libre de réutiliser, modifier et redistribuer le code, en gardant la mention
+de licence. Fourni sans garantie : une vidéo de l'appli n'a pas de valeur de preuve assurée.
