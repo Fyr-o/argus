@@ -82,6 +82,19 @@
     <string name="msg_overheat">Arrêt : téléphone trop chaud (%1$.0f °C).</string>
     <string name="msg_overlay_failed">Incrustation désactivée : ce téléphone ne la supporte pas. L\'enregistrement continue.</string>
     <string name="msg_gps_off">GPS désactivé : active la localisation pour la vitesse et la position.</string>
+    <string name="msg_camera_recovered">Caméra relancée, l\'enregistrement continue.</string>
+    <string name="msg_camera_gave_up">Arrêt : la caméra ne répond plus. Redémarre le téléphone.</string>
+    <plurals name="msg_camera_retry">
+        <item quantity="one">La caméra a planté : nouvel essai dans %d seconde…</item>
+        <item quantity="other">La caméra a planté : nouvel essai dans %d secondes…</item>
+    </plurals>
+    <string name="pref_cat_help">Dépannage</string>
+    <string name="pref_journal">Journal de bord</string>
+    <string name="pref_journal_summary">Ce qui s\'est passé pendant les derniers trajets : démarrages, chocs, plantages, relances</string>
+    <string name="journal_empty">Rien à signaler pour l\'instant.</string>
+    <string name="journal_share">Partager</string>
+    <string name="journal_clear">Effacer</string>
+    <string name="journal_close">Fermer</string>
     <string name="msg_low_battery">Arrêt : batterie presque vide et téléphone débranché.</string>
 
     <string name="settings_title">Réglages</string>

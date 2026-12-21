@@ -62,6 +62,7 @@ touche, et met de côté les vidéos utiles en cas d'incident.
 | 🎞️ | **Clips** | Relire, partager, protéger ou libérer, voir sur une carte, supprimer. |
 | 🧭 | **Trajets** | Distance, durée, vitesses moyenne et maximale de chaque trajet. |
 | 📶 | **Copie par Wi-Fi** | Télécharger les clips depuis le navigateur d'un ordinateur du même Wi-Fi. |
+| 🛟 | **Relance automatique** | Si la caméra plante ou si Android ferme l'appli en route, l'enregistrement repart tout seul. Un journal de bord garde la trace de chaque incident. |
 | 💾 | **Carte microSD** | Les vidéos vont sur la carte si elle est présente. |
 
 ## 📥 Installation

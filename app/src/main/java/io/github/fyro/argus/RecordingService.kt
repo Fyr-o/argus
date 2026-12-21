@@ -26,7 +26,9 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.Log
 import android.view.Surface
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.CameraState
 import androidx.camera.core.Preview
 import androidx.camera.core.UseCaseGroup
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -86,6 +88,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())
     private val autoStop = Runnable {
         Log.i(TAG, "Arrêt automatique après débranchement")
+        ArgusApp.journal(this).write("Arrêt automatique après débranchement")
         stopRecording()
     }
 
@@ -106,8 +109,17 @@ class RecordingService : LifecycleService(), SensorEventListener {
             ACTION_START -> startRecording()
             ACTION_STOP -> stopRecording()
             ACTION_LOCK -> requestLock(getString(R.string.lock_reason_manual))
+            null -> {
+                // Android relance le service après la mort de l'appli en route.
+                if (settings.recordingWanted) {
+                    journal.write("Appli relancée par Android après un arrêt inattendu")
+                    startRecording()
+                } else {
+                    stopSelf()
+                }
+            }
         }
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     override fun onDestroy() {
@@ -119,6 +131,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
 
     /** L'écran prête (ou reprend, avec null) sa surface d'aperçu. */
     fun attachPreview(provider: Preview.SurfaceProvider?) {
+        previewChangedAt = SystemClock.elapsedRealtime()
         preview.setSurfaceProvider(provider)
     }
 
@@ -135,7 +148,20 @@ class RecordingService : LifecycleService(), SensorEventListener {
         }
         active = true
         stopping = false
-        goForeground()
+        recovering = false
+        recovery.onHealthy()
+        try {
+            goForeground()
+        } catch (e: Exception) {
+            // Android 14+ refuse la caméra si l'appli n'est pas au premier plan.
+            journal.write("Démarrage refusé par Android", e)
+            active = false
+            settings.recordingWanted = false
+            stopSelf()
+            return
+        }
+        settings.recordingWanted = true
+        journal.write("Enregistrement démarré")
 
         val root = settings.storageRoot()
         storage = LoopStorage(root)
@@ -165,8 +191,9 @@ class RecordingService : LifecycleService(), SensorEventListener {
                 startSegment()
             } catch (e: Exception) {
                 Log.e(TAG, "Caméra indisponible", e)
+                journal.write("Caméra indisponible au démarrage", e)
                 DashcamState.update { it.copy(message = getString(R.string.msg_camera_error, e.message)) }
-                stopRecording()
+                recover("caméra indisponible au démarrage")
             }
         }, ContextCompat.getMainExecutor(this))
     }
@@ -188,6 +215,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
         val capture = VideoCapture.Builder(recorder)
             .setTargetRotation(Surface.ROTATION_90)
             .build()
+        forgetCamera()
         provider.unbindAll()
         overlay?.close()
         overlay = null
@@ -200,17 +228,18 @@ class RecordingService : LifecycleService(), SensorEventListener {
                     .addUseCase(capture)
                     .addEffect(o.effect)
                     .build()
-                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, group)
+                watchCamera(provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, group))
                 overlay = o
                 videoCapture = capture
                 return
             } catch (e: Exception) {
                 Log.w(TAG, "Incrustation non supportée, on filme sans", e)
+                journal.write("Incrustation non supportée, on filme sans", e)
                 overlayFailed = true
                 provider.unbindAll()
             }
         }
-        provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
+        watchCamera(provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture))
         videoCapture = capture
     }
 
@@ -228,6 +257,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private fun onOverlayError() {
         if (overlayFailed || !active) return
         overlayFailed = true
+        journal.write("Incrustation en panne : on continue sans le texte")
         DashcamState.update { it.copy(message = getString(R.string.msg_overlay_failed)) }
         restartWithoutOverlay = true
         recording?.stop() ?: run {
@@ -237,6 +267,129 @@ class RecordingService : LifecycleService(), SensorEventListener {
     }
 
     private var restartWithoutOverlay = false
+
+    // ---- Relance après un plantage de la caméra -----------------------------------
+
+    private val recovery = RecoveryPolicy()
+    private var recovering = false
+    private var observedCamera: Camera? = null
+    private val journal by lazy { ArgusApp.journal(this) }
+
+    /** Un segment qui ne se termine jamais : la caméra est figée. */
+    private val watchdog = Runnable { recover("segment bloqué, la caméra ne répond plus") }
+
+    private val recoverNow = Runnable {
+        recovering = false
+        if (!active || stopping) return@Runnable
+        withCameraProvider { ok ->
+            if (!ok || !active || stopping) {
+                recover("caméra toujours indisponible")
+                return@withCameraProvider
+            }
+            try {
+                bindCamera(withOverlay = settings.overlayEnabled)
+                startSegment()
+                journal.write("Caméra relancée (tentative ${recovery.attempts})")
+                DashcamState.update { it.copy(message = getString(R.string.msg_camera_recovered)) }
+                updateNotification(getString(R.string.notif_recording))
+            } catch (e: Exception) {
+                journal.write("Relance impossible", e)
+                recover("relance impossible : ${e.message}")
+            }
+        }
+    }
+
+    /**
+     * La caméra a planté : on libère tout et on retente un peu plus tard,
+     * de plus en plus espacé, puis on abandonne proprement.
+     */
+    private fun recover(reason: String) {
+        if (!active || stopping || recovering) return
+        handler.removeCallbacks(watchdog)
+        journal.write("Problème caméra : $reason")
+        Log.w(TAG, "Problème caméra : $reason")
+        val delay = recovery.nextDelayMs()
+        // L'ancien enregistrement se fermera de son côté ; on ne l'attend plus.
+        val stale = recording
+        recording = null
+        currentFile = null
+        closeTrack()
+        try {
+            stale?.close()
+        } catch (e: Exception) {
+            Log.w(TAG, "Fermeture de l'enregistrement planté", e)
+        }
+        forgetCamera()
+        try {
+            cameraProvider?.unbindAll()
+        } catch (e: Exception) {
+            Log.w(TAG, "Libération de la caméra", e)
+        }
+        videoCapture = null
+        if (delay == null) {
+            journal.write("Abandon après ${recovery.maxAttempts} tentatives de relance")
+            DashcamState.update { it.copy(message = getString(R.string.msg_camera_gave_up)) }
+            finishStop()
+            return
+        }
+        recovering = true
+        val seconds = (delay / 1000).toInt().coerceAtLeast(1)
+        val text = resources.getQuantityString(R.plurals.msg_camera_retry, seconds, seconds)
+        // L'enregistrement reste « en marche » pour l'utilisateur : c'est une pause technique.
+        DashcamState.update { it.copy(message = text) }
+        updateNotification(text)
+        handler.postDelayed(recoverNow, delay)
+    }
+
+    private fun errorLabel(error: Int) = when (error) {
+        VideoRecordEvent.Finalize.ERROR_SOURCE_INACTIVE -> "caméra coupée"
+        VideoRecordEvent.Finalize.ERROR_ENCODING_FAILED -> "encodeur vidéo en panne"
+        VideoRecordEvent.Finalize.ERROR_RECORDER_ERROR -> "enregistreur en panne"
+        VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA -> "aucune image reçue"
+        VideoRecordEvent.Finalize.ERROR_INVALID_OUTPUT_OPTIONS -> "fichier impossible à créer"
+        else -> "erreur $error"
+    }
+
+    private fun withCameraProvider(block: (Boolean) -> Unit) {
+        cameraProvider?.let { block(true); return }
+        val future = ProcessCameraProvider.getInstance(this)
+        future.addListener({
+            val ok = try {
+                cameraProvider = future.get()
+                true
+            } catch (e: Exception) {
+                journal.write("Caméra indisponible", e)
+                false
+            }
+            block(ok)
+        }, ContextCompat.getMainExecutor(this))
+    }
+
+    /** Surveille la caméra : fermée par une erreur grave, on la relance. */
+    private fun watchCamera(camera: Camera) {
+        forgetCamera()
+        observedCamera = camera
+        camera.cameraInfo.cameraState.observe(this) { state ->
+            val error = state.error ?: return@observe
+            journal.write("État de la caméra : ${state.type}, erreur ${error.code} (${error.type})")
+            if (state.type == CameraState.Type.CLOSED && error.type == CameraState.ErrorType.CRITICAL) {
+                recover("caméra fermée par le système (code ${error.code})")
+            }
+        }
+    }
+
+    private fun forgetCamera() {
+        observedCamera?.cameraInfo?.cameraState?.removeObservers(this)
+        observedCamera = null
+    }
+
+    private var currentFile: File? = null
+
+    /**
+     * Ouvrir ou quitter l'écran principal reconfigure la caméra sur certains téléphones,
+     * ce qui coupe le segment en cours (source inactive). Ce n'est pas une panne.
+     */
+    private var previewChangedAt = 0L
 
     @SuppressLint("MissingPermission")
     private fun startSegment() {
@@ -251,6 +404,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
         if (deleted.isNotEmpty()) Log.i(TAG, "Boucle : ${deleted.size} segment(s) effacé(s)")
         if (store.loopDir.usableSpace < DashcamSettings.MIN_FREE_BYTES) {
             DashcamState.update { it.copy(message = getString(R.string.msg_storage_full)) }
+            journal.write("Arrêt : mémoire pleine")
             stopRecording()
             return
         }
@@ -262,16 +416,25 @@ class RecordingService : LifecycleService(), SensorEventListener {
         if (settings.audioEnabled && hasPermission(Manifest.permission.RECORD_AUDIO)) {
             pending = pending.withAudioEnabled()
         }
+        currentFile = file
         recording = pending.start(ContextCompat.getMainExecutor(this)) { event ->
             if (event is VideoRecordEvent.Finalize) onSegmentFinalized(file, event)
         }
+        handler.removeCallbacks(watchdog)
+        handler.postDelayed(watchdog, settings.segmentMillis + WATCHDOG_MARGIN_MS)
         openTrack(file)
         DashcamState.update { it.copy(recording = true, segmentStartedAt = System.currentTimeMillis()) }
     }
 
     private fun onSegmentFinalized(file: File, event: VideoRecordEvent.Finalize) {
-        recording = null
-        closeTrack()
+        // Un segment abandonné pendant une relance peut se fermer après coup.
+        val isCurrent = file == currentFile
+        if (isCurrent) {
+            handler.removeCallbacks(watchdog)
+            recording = null
+            currentFile = null
+            closeTrack()
+        }
         val error = event.error
         val usable = error == VideoRecordEvent.Finalize.ERROR_NONE ||
             error == VideoRecordEvent.Finalize.ERROR_DURATION_LIMIT_REACHED ||
@@ -293,8 +456,21 @@ class RecordingService : LifecycleService(), SensorEventListener {
             File(file.path.removeSuffix(".mp4") + ".gpx").delete()
         }
 
-        // Fermeture tardive après l'arrêt complet du service : rien à relancer.
-        if (!active) return
+        // Fermeture tardive après l'arrêt complet du service, ou segment d'avant une relance.
+        if (!active || !isCurrent) return
+
+        val healthy = error == VideoRecordEvent.Finalize.ERROR_NONE ||
+            error == VideoRecordEvent.Finalize.ERROR_DURATION_LIMIT_REACHED ||
+            error == VideoRecordEvent.Finalize.ERROR_FILE_SIZE_LIMIT_REACHED
+        val previewSwitch = error == VideoRecordEvent.Finalize.ERROR_SOURCE_INACTIVE &&
+            SystemClock.elapsedRealtime() - previewChangedAt < PREVIEW_SWITCH_MS
+        if (!stopping && !restartWithoutOverlay && !healthy && !previewSwitch &&
+            error != VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE
+        ) {
+            recover("segment ${file.name} interrompu (${errorLabel(error)})")
+            return
+        }
+        if (healthy) recovery.onHealthy()
 
         if (!stopping && error != VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
             if (restartWithoutOverlay) {
@@ -308,6 +484,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
             startSegment()
         } else {
             if (error == VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
+                journal.write("Arrêt : mémoire pleine")
                 DashcamState.update { it.copy(message = getString(R.string.msg_storage_full)) }
             }
             finishStop()
@@ -320,12 +497,19 @@ class RecordingService : LifecycleService(), SensorEventListener {
             return
         }
         stopping = true
+        handler.removeCallbacks(recoverNow)
+        recovering = false
         val current = recording
         if (current != null) current.stop() else finishStop()
     }
 
     private fun finishStop() {
         saveTrip()
+        if (active) journal.write("Enregistrement arrêté")
+        settings.recordingWanted = false
+        handler.removeCallbacks(recoverNow)
+        handler.removeCallbacks(watchdog)
+        recovering = false
         active = false
         stopping = false
         lockTracker.reset()
@@ -338,7 +522,9 @@ class RecordingService : LifecycleService(), SensorEventListener {
     private fun releaseResources() {
         recording?.close()
         recording = null
+        currentFile = null
         closeTrack()
+        forgetCamera()
         cameraProvider?.unbindAll()
         videoCapture = null
         overlay?.close()
@@ -353,6 +539,7 @@ class RecordingService : LifecycleService(), SensorEventListener {
         lastFinalized?.let { storage?.lock(it) }
         lastFinalized = null
         lockTracker.onLockRequested()
+        journal.write("Clip protégé : $reason")
         refreshLockedCount()
         DashcamState.update { it.copy(locking = true, lastLockReason = reason) }
         vibrate()
@@ -501,15 +688,18 @@ class RecordingService : LifecycleService(), SensorEventListener {
                 )
                 DashcamState.update { it.copy(message = text) }
                 updateNotification(text)
+                journal.write(text)
             }
 
             when (PowerPolicy.evaluate(tempC, percent, plugged)) {
                 PowerPolicy.Verdict.STOP_OVERHEAT -> {
+                    journal.write("Arrêt : téléphone trop chaud (${tempC} °C)")
                     DashcamState.update { it.copy(message = getString(R.string.msg_overheat, tempC)) }
                     updateNotification(getString(R.string.msg_overheat, tempC))
                     stopRecording()
                 }
                 PowerPolicy.Verdict.STOP_LOW_BATTERY -> {
+                    journal.write("Arrêt : batterie presque vide")
                     DashcamState.update { it.copy(message = getString(R.string.msg_low_battery)) }
                     stopRecording()
                 }
@@ -602,6 +792,10 @@ class RecordingService : LifecycleService(), SensorEventListener {
         private const val TAG = "DashcamService"
         private const val CHANNEL_ID = "recording"
         private const val NOTIFICATION_ID = 1
+
+        /** Temps laissé à un segment pour se fermer avant de déclarer la caméra figée. */
+        private const val WATCHDOG_MARGIN_MS = 45_000L
+        private const val PREVIEW_SWITCH_MS = 5_000L
 
         const val ACTION_START = "io.github.fyro.argus.START"
         const val ACTION_STOP = "io.github.fyro.argus.STOP"

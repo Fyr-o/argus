@@ -67,4 +67,11 @@
             app:defaultValue="2.0"
             app:summary="@string/pref_shock_summary" />
     </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_help">
+        <Preference
+            app:key="journal"
+            app:title="@string/pref_journal"
+            app:summary="@string/pref_journal_summary" />
+    </PreferenceCategory>
 </PreferenceScreen>

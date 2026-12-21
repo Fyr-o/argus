@@ -54,6 +54,18 @@ $UI drive 5
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 
+# 4 bis. L'appli est tuée en plein enregistrement : Android doit la relancer
+PID=$(adb shell ps | grep " $PKG\$" | awk '{print $2}' | tr -d '\r')
+adb shell run-as $PKG kill -9 "$PID"
+sleep 20
+NEWPID=$(adb shell ps | grep " $PKG\$" | awk '{print $2}' | tr -d '\r')
+echo "Processus avant : $PID, après : $NEWPID"
+adb shell dumpsys activity services $PKG | grep -i "RecordingService" | head -3
+adb shell am start -n $PKG/.MainActivity
+sleep 5
+shot 06b-apres-relance
+$UI drive 5
+
 # 5. Arrêt, puis carnet de trajets
 $UI tap id btnRecord
 sleep 5
@@ -72,6 +84,7 @@ shot 09-wifi
 # 6. Récupération des fichiers et du journal
 adb pull /sdcard/Android/data/$PKG/files/Movies "$OUT/videos"
 adb shell run-as $PKG cat files/trajets.txt > "$OUT/trajets.txt"
+adb shell run-as $PKG cat files/journal.txt > "$OUT/journal.txt"
 adb logcat -d -v time > "$OUT/logcat-complet.txt"
 grep -iE "argus|dashcam|camerax|AndroidRuntime|FATAL" "$OUT/logcat-complet.txt" > "$OUT/logcat-appli.txt"
 find "$OUT" -type f | sort
