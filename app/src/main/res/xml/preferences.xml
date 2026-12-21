@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/pref_cat_video">
+        <ListPreference
+            app:key="quality"
+            app:title="@string/pref_quality"
+            app:entries="@array/quality_labels"
+            app:entryValues="@array/quality_values"
+            app:defaultValue="FHD"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            app:key="segment_minutes"
+            app:title="@string/pref_segment"
+            app:entries="@array/segment_labels"
+            app:entryValues="@array/segment_values"
+            app:defaultValue="2"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:key="overlay"
+            app:title="@string/pref_overlay"
+            app:summary="@string/pref_overlay_summary"
+            app:defaultValue="true" />
+        <SwitchPreferenceCompat
+            app:key="audio"
+            app:title="@string/pref_audio"
+            app:summary="@string/pref_audio_summary"
+            app:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_auto">
+        <SwitchPreferenceCompat
+            app:key="auto_start"
+            app:title="@string/pref_auto_start"
+            app:summary="@string/pref_auto_start_summary"
+            app:defaultValue="true" />
+        <ListPreference
+            app:key="auto_stop_minutes"
+            app:title="@string/pref_auto_stop"
+            app:entries="@array/auto_stop_labels"
+            app:entryValues="@array/auto_stop_values"
+            app:defaultValue="3"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_storage">
+        <ListPreference
+            app:key="max_loop_gb"
+            app:title="@string/pref_max_loop"
+            app:entries="@array/max_loop_labels"
+            app:entryValues="@array/max_loop_values"
+            app:defaultValue="6"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:key="use_sd_card"
+            app:title="@string/pref_use_sd"
+            app:summary="@string/pref_use_sd_summary"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_shock">
+        <ListPreference
+            app:key="shock_threshold_g"
+            app:title="@string/pref_shock"
+            app:entries="@array/shock_labels"
+            app:entryValues="@array/shock_values"
+            app:defaultValue="2.0"
+            app:summary="@string/pref_shock_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
