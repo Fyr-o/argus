@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Scénario de test sur un téléphone virtuel Android 7.1 (proche du Galaxy J5 2016).
 set -x
-PKG=io.github.fyro.dashcam
+PKG=io.github.fyro.argus
 APK=app/build/outputs/apk/debug/app-debug.apk
 OUT=test-output
 mkdir -p "$OUT"
@@ -73,6 +73,6 @@ shot 09-wifi
 adb pull /sdcard/Android/data/$PKG/files/Movies "$OUT/videos"
 adb shell run-as $PKG cat files/trajets.txt > "$OUT/trajets.txt"
 adb logcat -d -v time > "$OUT/logcat-complet.txt"
-grep -iE "dashcam|camerax|AndroidRuntime|FATAL" "$OUT/logcat-complet.txt" > "$OUT/logcat-appli.txt"
+grep -iE "argus|dashcam|camerax|AndroidRuntime|FATAL" "$OUT/logcat-complet.txt" > "$OUT/logcat-appli.txt"
 find "$OUT" -type f | sort
 exit 0

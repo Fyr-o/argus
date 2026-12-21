@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dash cam</string>
+    <string name="app_name">Argus</string>
 
     <string name="btn_start">Démarrer</string>
     <string name="btn_stop">Arrêter</string>
@@ -10,7 +10,7 @@
     <string name="btn_settings">Réglages</string>
     <string name="btn_clips">Clips</string>
 
-    <string name="onboarding_title">Bienvenue dans Dash cam</string>
+    <string name="onboarding_title">Bienvenue dans Argus</string>
     <string name="onboarding_intro">Trois étapes, une seule fois. Ensuite le téléphone filme tout seul à chaque trajet.</string>
     <string name="onboarding_step1_title">1. Autoriser</string>
     <string name="onboarding_step1_text">La caméra pour filmer, la position pour la vitesse et le trajet. Les vidéos restent sur le téléphone.</string>

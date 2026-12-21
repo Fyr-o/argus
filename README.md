@@ -1,6 +1,9 @@
-# Dash cam sur ancien téléphone
+# Argus
 
-Une appli Android qui transforme un vieux smartphone en caméra embarquée. Le téléphone reste
+**La dash cam qui redonne vie à un vieux téléphone.**
+
+Argus, c'est le géant aux cent yeux de la mythologie grecque, celui qui ne dormait jamais.
+Ici, c'est une appli Android qui transforme un vieux smartphone en caméra embarquée. Le téléphone reste
 fixé au pare-brise et branché sur l'allume-cigare. Il filme la route à chaque trajet, sans
 qu'on y touche, et garde les vidéos utiles en cas d'incident.
 
@@ -67,7 +70,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    M["Android/data/io.github.fyro.dashcam/files/Movies<br/>(carte microSD si présente)"] --> L[boucle/]
+    M["Android/data/io.github.fyro.argus/files/Movies<br/>(carte microSD si présente)"] --> L[boucle/]
     M --> P[proteges/]
     L --> L1["DC_20261221_120742.mp4<br/>DC_20261221_120742.gpx"]
     P --> P1["DC_20261221_114502.mp4<br/>DC_20261221_114502.gpx"]
@@ -109,7 +112,7 @@ flowchart TD
 ## Installer
 
 1. Télécharger l'APK : onglet **Actions**, dernière exécution réussie de « Build APK », artefact
-   `dashcam-debug-apk`.
+   `argus-debug-apk`.
 2. Le copier sur le téléphone et l'ouvrir. Android demande d'autoriser l'installation
    d'applis de sources inconnues.
 3. Au premier lancement, un écran guide les trois étapes : autoriser la caméra et la position,
